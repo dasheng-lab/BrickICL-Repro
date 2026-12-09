@@ -1,6 +1,9 @@
-"""Build GRPO completion prompts and sample model continuations.
+"""Prompts and completion sampling shared by the pilot (step 3), the full run (step 4) and GRPO later.
 
-The input pool contains paired depth-first and subtree-last paths.
+Sampling is step 11's eval_free.sample_free, imported unchanged: the model's own stop, temperature 1.0, top-k 20,
+top-p 0.95, EOS allowed from the first token, at most 64 (|M| + extra_parts) + 32 new tokens.
+Prompts are masked rows of a step 3 pool ("G \\ M first, M last"), cut where M starts by step5_eval/make_test.cut,
+so a prompt row has the same fields as a step 5 test row.
 """
 
 import importlib.util
@@ -15,9 +18,9 @@ import numpy as np
 SRC = Path(os.environ.get("SRC", str(Path(__file__).resolve().parents[4])))
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
-EVAL_FREE = SRC / "scripts/train/assembly_order/metrics" / "eval_free.py"
-MAKE_TEST = SRC / "scripts/train/assembly_order/completion_evaluation" / "make_test.py"
-FROZEN = SRC / "src" / "brickicl" / "eval" / "frozen.py"
+EVAL_FREE = SRC / "scripts/train/assembly_order/metrics/eval_free.py"
+MAKE_TEST = SRC / "scripts/train/assembly_order/completion_evaluation/make_test.py"
+FROZEN = SRC / "src/brickicl/eval/frozen.py"
 EXTERNAL = [EVAL_FREE, MAKE_TEST, FROZEN]
 
 
@@ -28,8 +31,8 @@ def _module(name, path):
     return mod
 
 
-_free = _module("assembly_eval_free", EVAL_FREE)
-_make_test = _module("assembly_make_test", MAKE_TEST)
+_free = _module("step11_eval_free", EVAL_FREE)
+_make_test = _module("step5_make_test", MAKE_TEST)
 sample_free = _free.sample_free  # (model, tok, rows, n, budget, seed, device, extra_parts) -> [[(text, eos)] per row]
 cut = _make_test.cut  # masked pool row -> (prefix, target)
 
@@ -39,7 +42,7 @@ KEEP = ("source", "sample_index", "nodes", "k", "n_prefix", "jump", "lag", "kind
 
 
 def prompts(pool_dir, rows=None, per_model=None, max_k=20, seed=0, skip_pairs=()):
-    """A fixed, seeded selection of masked rows as completion prompts (prefix, target, pair, ...).
+    """A fixed, seeded selection of masked rows of a pool, as step 5 test rows (prefix, target, pair, ...).
 
     The order is a permutation of the pool with `seed`, so the same arguments always give the same list and any
     shard of it (list[i::S]) is reproducible. Rows with |M| > max_k are skipped (their token cap grows with |M|).

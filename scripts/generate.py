@@ -34,14 +34,24 @@ def target_logp(model, tokenizer, prefix, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, help="Base Hugging Face model ID or local path")
+    parser.add_argument("--model", help="Base Hugging Face model ID or local path")
+    parser.add_argument("--recipe", help="Ordered local weight recipe from WEIGHTS.json")
+    parser.add_argument("--weights-root", type=Path, help="Root containing the original relative weight paths")
     parser.add_argument("--adapter", action="append", default=[], help="Optional LoRA adapter; repeat in merge order")
     parser.add_argument("--input", type=Path, required=True, help="JSONL with id and prefix fields")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--samples", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=20261124)
     parser.add_argument("--max-new-tokens", type=int, default=512)
     parser.add_argument("--no-eos", action="store_true", help="Independent-generation stopping control")
     args = parser.parse_args()
+    if args.recipe:
+        if args.model or args.adapter:
+            parser.error("Use --recipe alone, or specify --model with optional --adapter arguments")
+        from brickicl.weights import resolve_recipe
+        args.model, args.adapter = resolve_recipe(args.recipe, args.weights_root)
+    elif not args.model:
+        parser.error("Provide --recipe or --model")
     if args.samples < 1:
         parser.error("--samples must be positive")
     try:
@@ -68,7 +78,7 @@ def main():
             inputs = tokenizer(prefix, return_tensors="pt", add_special_tokens=False).to(model.device)
             prediction = []
             for draw in range(args.samples):
-                torch.manual_seed(20261124 + 1009 * number + draw)
+                torch.manual_seed(args.seed + 1009 * number + draw)
                 with torch.inference_mode():
                     output = model.generate(
                         **inputs, do_sample=True, temperature=1.0, top_k=20,
@@ -93,6 +103,7 @@ def main():
                 "prefix": prefix,
                 "target": target,
                 "samples": prediction,
+                "seed": args.seed,
             }
             if row.get("target_long") is not None:
                 result["target_logp"] = target_logp(model, tokenizer, prefix, row["target_long"])

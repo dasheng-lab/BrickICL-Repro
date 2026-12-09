@@ -3,7 +3,7 @@
 vLLM serves one LoRA on top of a base model, but the start model is Qwen3-0.6B + the official PT adapter + the
 masked adapter, merged in that order. This writes that merge with the same loader every eval script uses
 (brickicl.eval.frozen.load: merge_and_unload in order, bfloat16), so a GRPO adapter trained on top of it is
-evaluated as start adapters + GRPO adapter, which is the same model.
+evaluated by step 7 as start adapters + GRPO adapter, which is the same model.
 
 The bricknet env's transformers (5.x) writes a tokenizer_config.json and config.json that the vllm env's
 transformers 4.51 cannot read, so the base model's own tokenizer files are copied instead (the merge does not
@@ -11,9 +11,9 @@ touch the tokenizer) together with its config.json (5.x moved rope_theta to a ke
 
 --check compares the logits of the saved checkpoint with the in-memory merge on a few training prompts.
 
-Usage (from scripts/train/grpo after sourcing env.sh):
-  python runner/merge_start.py --out runs/start_merged/masked \\
-      --lora kulits/BrickNet-0.6B-PT --lora $ORDER_RUNS/train_v2/masked/checkpoint-2000 --check
+Usage (from ~/RL):
+  python step9_grpo/merge_start.py --out runs/start_merged/masked \\
+      --lora kulits/BrickNet-0.6B-PT --lora $NZD_RUNS/train_v2/masked/checkpoint-2000 --check
 """
 
 import argparse
@@ -53,7 +53,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--portable-only", action="store_true", help="only fix the files of an existing --out")
-    ap.add_argument("--pool", default=None, help="pool for --check prompts (default $ORDER_RUNS/sft_train_v2)")
+    ap.add_argument("--pool", default=None, help="pool for --check prompts (default $NZD_RUNS/sft_train_v2)")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -72,7 +72,7 @@ def main():
 
         from transformers import AutoModelForCausalLM
 
-        pool = args.pool or os.path.join(os.environ["ORDER_RUNS"], "sft_train_v2")
+        pool = args.pool or os.path.join(os.environ["NZD_RUNS"], "sft_train_v2")
         rows = sampling.prompts(pool, rows=4, max_k=10, seed=123)
         saved = AutoModelForCausalLM.from_pretrained(out, dtype=torch.bfloat16).eval()
         worst = 0.0

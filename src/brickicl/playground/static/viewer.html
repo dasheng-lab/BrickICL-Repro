@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrickICL · 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px system-ui,sans-serif;color:#243750;background:#edf3f7;overflow:hidden}
+#stage{height:100vh;background:radial-gradient(ellipse at 50% 30%,#fff,#e6edf4)}canvas{display:block;touch-action:none}
+.top{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.badge{background:#ffffffde;border:1px solid #dbe5ed;padding:7px 10px;border-radius:8px;max-width:80%;font-size:12px}
+.bar{position:absolute;bottom:14px;left:14px;right:14px;background:#ffffffed;border:1px solid #dbe5ed;border-radius:12px;padding:10px 12px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+button{background:#eff4f8;border:1px solid #d6e0e8;border-radius:7px;padding:6px 9px;color:#243750;cursor:pointer}button:hover{background:#e0ecf4}input[type=range]{flex:1;min-width:70px;accent-color:#167a87}label{font-size:12px;display:flex;gap:4px;align-items:center}#step{min-width:68px;font-variant-numeric:tabular-nums}#error{position:absolute;top:60px;left:18px;right:18px;color:#a23d20;background:#fff7ed;padding:9px;border-radius:6px;display:none;font-size:12px}#hint{position:absolute;bottom:78px;left:20px;color:#668096;font-size:11px;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"></div><div class="top"><span class="badge" id="title">正在加载 3D 模型…</span><span class="badge" id="count"></span></div>
+<div id="error"></div><div id="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+<div class="bar"><button id="play">▶</button><input id="slider" aria-label="搭建步骤" type="range" min="1" max="1" value="1"><span id="step">—</span><button id="fit">复位</button><label><input id="highlight" type="checkbox" checked>新增高亮</label><label><input id="edges" type="checkbox" checked>轮廓</label></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {LDrawLoader} from 'three/addons/loaders/LDrawLoader.js';
+import {LDrawConditionalLineMaterial} from 'three/addons/materials/LDrawConditionalLineMaterial.js';
+const $=id=>document.getElementById(id);
+function error(message){$('error').textContent=message;$('error').style.display='block';}
+try {
+const run=new URLSearchParams(location.search).get('run');
+if(!/^[0-9a-f]{32}$/.test(run||''))throw Error('无效的预览编号');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.NeutralToneMapping;
+$('stage').append(renderer.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);const environment=new RoomEnvironment();
+scene.environment=pmrem.fromScene(environment,.04).texture;scene.environmentIntensity=.6;environment.dispose();pmrem.dispose();
+scene.add(new THREE.HemisphereLight(0xffffff,0x9badc0,2));
+const light=new THREE.DirectionalLight(0xffffff,2.5);light.position.set(200,400,300);scene.add(light);
+const camera=new THREE.PerspectiveCamera(35,1,.1,1e5);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+const stage=$('stage');
+// Draw only after a visible change. Static comparison panels must not run at 60 FPS.
+let framePending = false, canvasVisible = true;
+function requestRender() {
+  if (framePending || document.hidden || !canvasVisible) return;
+  framePending = true;
+  requestAnimationFrame(renderFrame);
+}
+function renderFrame() {
+  framePending = false;
+  if (document.hidden || !canvasVisible) return;
+  const moved = controls.update();
+  renderer.render(scene, camera);
+  if (controls.autoRotate || moved) requestRender();
+}
+controls.addEventListener('change', requestRender);
+new ResizeObserver(requestRender).observe(stage);
+new IntersectionObserver(entries => {
+  canvasVisible = entries[0]?.isIntersecting !== false;
+  if (canvasVisible) requestRender();
+}).observe(renderer.domElement);
+document.addEventListener('visibilitychange', requestRender);
+document.addEventListener('click', requestRender);
+document.addEventListener('input', requestRender);
+requestRender();
+
+const loader=new LDrawLoader();loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
+loader.setPartsLibraryPath('/playground-ldraw/');
+loader.manager.onError=url=>error('部分零件网格加载失败：'+url);
+const root='/playground-output/'+run+'/';
+const [meta,text]=await Promise.all([fetch(root+'view.json').then(r=>{if(!r.ok)throw Error('模型记录不存在');return r.json()}),fetch(root+'model.mpd').then(r=>r.text()),loader.preloadMaterials('/playground-output/colors.ldr')]);
+const model=await new Promise((resolve,reject)=>loader.parse(text,resolve,reject));
+model.rotation.x=Math.PI;scene.add(model);model.updateMatrixWorld(true);
+const box=new THREE.Box3().setFromObject(model);const center=box.getCenter(new THREE.Vector3());
+model.position.set(-center.x,-box.min.y,-center.z);model.updateMatrixWorld(true);box.setFromObject(model);
+const total=model.userData.numBuildingSteps||meta.parts||1;
+const tinted=[];
+function collect(object,step=0){
+  const current=object.isGroup&&Number.isFinite(object.userData.buildingStep)?object.userData.buildingStep:step;
+  if(object.isMesh&&current>=meta.prefix_count&&meta.prefix_count>0){
+    const original=object.material;
+    const tint=m=>{const c=m.clone();if(c.color)c.color.lerp(new THREE.Color('#00b8a6'),.55);if(c.emissive)c.emissive.set('#00372f');return c;};
+    const highlighted=Array.isArray(original)?original.map(tint):tint(original);tinted.push({object,original,highlighted});object.material=highlighted;
+  }
+  for(const child of object.children)collect(child,current);
+}
+collect(model);
+function fit(){const sphere=box.getBoundingSphere(new THREE.Sphere());const half=Math.min(THREE.MathUtils.degToRad(camera.fov/2),Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect));const d=Math.max(sphere.radius,10)/Math.sin(half)*1.3;controls.target.copy(sphere.center);camera.position.copy(sphere.center).addScaledVector(new THREE.Vector3(.8,.6,1).normalize(),d);camera.near=d/200;camera.far=d*100;camera.updateProjectionMatrix();controls.update();}
+function setStep(n){n=Math.max(1,Math.min(total,n));model.traverse(o=>{if(o.isGroup&&o!==model&&Number.isFinite(o.userData.buildingStep))o.visible=o.userData.buildingStep<n;});$('slider').value=n;$('step').textContent=n+' / '+total;requestRender();}
+$('title').textContent=meta.title;$('count').textContent=meta.parts+' 件'+(meta.prefix_count?' · 输入 '+meta.prefix_count+' 件':'');
+$('slider').max=total;$('slider').oninput=e=>setStep(+e.target.value);$('fit').onclick=fit;
+$('highlight').onchange=e=>tinted.forEach(x=>x.object.material=e.target.checked?x.highlighted:x.original);
+$('edges').onchange=e=>model.traverse(o=>{if(o.isLineSegments)o.visible=e.target.checked;});
+let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';return;}if(+$('slider').value===total)setStep(1);$('play').textContent='Ⅱ';timer=setInterval(()=>{let next=+$('slider').value+1;setStep(next);if(next>=total){clearInterval(timer);timer=null;$('play').textContent='▶';}},380);};
+if(meta.parse_error)error('仅显示成功解析的部分：'+meta.parse_error);
+else if(meta.missing_meshes.length)error('缺少 '+meta.missing_meshes.length+' 个零件网格。');
+fit();setStep(total);window.__brickReady={parts:meta.parts,steps:total,highlighted:tinted.length};
+} catch(e){error('3D 预览失败：'+e.message);$('title').textContent='无法显示模型';console.error(e);}
+</script>
+</body></html>

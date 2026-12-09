@@ -1,4 +1,4 @@
-"""Score sampled LEGO continuations with Pose F1, Exact@N, and paired DLO."""
+"""Score first-n Pose F1, Success@4 and paired reference log-odds."""
 import argparse
 from collections import defaultdict
 import json
@@ -6,32 +6,14 @@ import math
 from pathlib import Path
 from statistics import mean
 
-import numpy as np
-from scipy.optimize import linear_sum_assignment
+from brickicl.eval.completion import score_completion
 from brickicl.jsonl import read_jsonl
 
 
-def parts_and_poses(text):
-    from brickicl.eval.match import realize
-    return realize(text)
-
-
-def pose_f1(predicted, predicted_poses, target, target_poses):
-    from brickicl.eval.match import same_pose
-    matrix = np.zeros((len(predicted), len(target)), dtype=np.int8)
-    for i, a in enumerate(predicted):
-        for j, b in enumerate(target):
-            if a == b and same_pose(a.part_id, predicted_poses[i], target_poses[j]):
-                matrix[i, j] = 1
-    hits = int(matrix[linear_sum_assignment(-matrix)].sum()) if matrix.size else 0
-    denominator = len(predicted) + len(target)
-    return 2 * hits / denominator if denominator else 1.0
-
-
 def log_odds(logp):
-    if logp >= 0:
-        raise ValueError("Expected a negative log probability")
-    return logp - math.log1p(-math.exp(logp))
+    if not math.isfinite(logp) or logp >= 0:
+        raise ValueError("Expected a finite negative log probability")
+    return logp - math.log(-math.expm1(logp))
 
 
 def main():
@@ -43,41 +25,57 @@ def main():
         rows = read_jsonl(args.predictions)
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    if any(not isinstance(row.get("samples"), list) or not row["samples"] for row in rows):
-        parser.error("Each prediction record needs a nonempty samples list")
-    scored = []
-    paired = defaultdict(dict)
+    scored, paired = [], defaultdict(dict)
     for row in rows:
-        prefix = row["prefix"]
-        target_text = row.get("target")
-        if target_text is None:
-            raise ValueError(f"Target missing for {row['id']}")
-        context, _, context_error = parts_and_poses(prefix)
-        target, target_poses, target_error = parts_and_poses(prefix + target_text)
-        if context_error or target_error:
-            raise ValueError(f"Invalid reference or target for {row['id']}")
-        cut = len(context)
-        gold, gold_poses = target[cut:], target_poses[cut:]
-        samples = []
-        for text in row["samples"]:
-            predicted, poses, error = parts_and_poses(prefix + text)
-            candidate = predicted[cut:cut + len(gold)]
-            candidate_poses = poses[cut:cut + len(gold)]
-            f1 = pose_f1(candidate, candidate_poses, gold, gold_poses)
-            samples.append({"pose_f1": f1, "exact": error is None and len(predicted) - cut == len(gold) and f1 == 1.0})
-        scored.append({"id": row["id"], "source_key": row["source_key"],
-                       "condition": row.get("condition"), "samples": samples})
+        samples = row.get("samples")
+        if not isinstance(samples, list) or len(samples) != 4:
+            parser.error("Success@4 requires exactly four samples per row and decoding seed")
+        target = row.get("target")
+        if target is None:
+            target = row.get("target_" + row.get("expected", ""))
+        if not isinstance(target, str):
+            parser.error(f"Target missing for {row.get('id')}")
+        source = row.get("source_key", row["id"])
+        seed = row.get("seed", 0)
+        sample_scores = [score_completion(row["prefix"], target,
+                         s["text"] if isinstance(s, dict) else s, row.get("n_prefix")) for s in samples]
+        scored.append({"id": row["id"], "source_key": source, "seed": seed,
+                       "condition": row.get("condition"), "samples": sample_scores,
+                       "pose_f1": mean(s["pose_f1"] for s in sample_scores),
+                       "success_at_4": any(s["success"] for s in sample_scores)})
         if row.get("condition") in ("original", "stretched") and "target_logp" in row:
-            paired[row["source_key"]][row["condition"]] = log_odds(row["target_logp"])
-    summary = {
-        "rows": len(scored),
-        "pose_f1": mean(s["pose_f1"] for row in scored for s in row["samples"]),
-        "exact_at_n": mean(any(s["exact"] for s in row["samples"]) for row in scored),
-    }
-    complete = [v["stretched"] - v["original"] for v in paired.values() if set(v) == {"original", "stretched"}]
-    if complete:
-        summary["delta_log_odds"] = mean(complete)
-        summary["paired_sources"] = len(complete)
+            pair = paired[source, seed]
+            condition = row["condition"]
+            if condition in pair:
+                parser.error(f"Duplicate source, seed and condition: {source}, {seed}, {condition}")
+            pair[condition] = log_odds(row["target_logp"])
+
+    def aggregate(group):
+        # Average repeats within works, then average works. Each seed remains a
+        # four-draw trial; repeats are never pooled into a twelve-draw trial.
+        works = defaultdict(list)
+        seen = set()
+        for row in group:
+            identity = row["source_key"], row["condition"], row["seed"]
+            if identity in seen:
+                raise ValueError(f"Duplicate prediction row: {identity}")
+            seen.add(identity)
+            works[identity[:2]].append(row)
+        return {"works": len({identity[0] for identity in works}), "work_conditions": len(works),
+                "pose_f1": mean(mean(r["pose_f1"] for r in repeated) for repeated in works.values()),
+                "success_at_4_percent": 100 * mean(mean(r["success_at_4"] for r in repeated)
+                                                   for repeated in works.values())}
+
+    summary = {"metric_version": "first-n-part-color-pose-success4-v1", "rows": len(scored),
+               "draws_per_seed": 4, **aggregate(scored)}
+    summary["by_condition"] = {c: aggregate([r for r in scored if r["condition"] == c])
+                               for c in sorted({r["condition"] for r in scored if r["condition"] is not None})}
+    deltas = defaultdict(list)
+    for (source, seed), values in paired.items():
+        if set(values) == {"original", "stretched"}:
+            deltas[source].append(values["stretched"] - values["original"])
+    if deltas:
+        summary.update(delta_log_odds=mean(map(mean, deltas.values())), paired_sources=len(deltas))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"summary": summary, "rows": scored}, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
