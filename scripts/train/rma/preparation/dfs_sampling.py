@@ -1,3 +1,4 @@
+import os
 """Depth-first traversal of context, then the missing subassemblies."""
 import numpy as np
 from bricknet import serialize_tree

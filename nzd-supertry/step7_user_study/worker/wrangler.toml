@@ -1,9 +1,0 @@
-# Cloudflare Workers deployment of the collection endpoint (worker.js).
-# The GitHub token is NOT here: set it once with `npx wrangler secret put GITHUB_TOKEN`.
-name = "brickicl-user-study"
-main = "worker.js"
-compatibility_date = "2025-01-01"
-
-[vars]
-GITHUB_REPO = "nzd0420/brickICL-user-study"
-GITHUB_BRANCH = "main"

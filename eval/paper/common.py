@@ -15,7 +15,4 @@ def read(path):
 
 def checkpoint_path(value):
     path = Path(value)
-    original = '/2023533011/limzh/shensx/brickICL/'
-    if value.startswith(original):
-        return P / value[len(original):]
     return path if path.is_absolute() else P / path

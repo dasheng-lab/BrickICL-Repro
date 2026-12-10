@@ -1,0 +1,162 @@
+[
+  {
+    "arm": "frozen_official",
+    "recipe": "bricknet_pt"
+  },
+  {
+    "arm": "post_pt",
+    "recipe": "bricknet_rma_m_only"
+  },
+  {
+    "arm": "fullg_pt",
+    "recipe": "bricknet_rma_full_g"
+  },
+  {
+    "arm": "plain",
+    "recipe": "bricknet_plain"
+  },
+  {
+    "arm": "masked",
+    "recipe": "bricknet_sla"
+  },
+  {
+    "arm": "direct_m",
+    "recipe": "qwen_rma_m_only"
+  },
+  {
+    "arm": "direct_g",
+    "recipe": "qwen_rma_full_g_750"
+  },
+  {
+    "arm": "qwen_order_plain",
+    "recipe": "qwen_order_plain"
+  },
+  {
+    "arm": "qwen_order_masked",
+    "recipe": "qwen_order_masked"
+  },
+  {
+    "arm": "qwen_official",
+    "recipe": "qwen_official"
+  },
+  {
+    "arm": "qwen_regularized_1500",
+    "recipe": "qwen_regularized_1500"
+  },
+  {
+    "arm": "qwen_regularized_1000",
+    "recipe": "qwen_regularized_1000"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd001_do005",
+    "recipe": "grid_qwen_fullg_wd001_do005"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd001_do010",
+    "recipe": "grid_qwen_fullg_wd001_do010"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd001_do015",
+    "recipe": "grid_qwen_fullg_wd001_do015"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd005_do005",
+    "recipe": "grid_qwen_fullg_wd005_do005"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd005_do010",
+    "recipe": "grid_qwen_fullg_wd005_do010"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd005_do015",
+    "recipe": "grid_qwen_fullg_wd005_do015"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd010_do005",
+    "recipe": "grid_qwen_fullg_wd010_do005"
+  },
+  {
+    "arm": "grid_qwen_fullg_wd010_do010",
+    "recipe": "grid_qwen_fullg_wd010_do010"
+  },
+  {
+    "arm": "qwen_fullg_lr_half",
+    "recipe": "qwen_fullg_lr_half"
+  },
+  {
+    "arm": "qwen_fullg_center",
+    "recipe": "qwen_fullg_center"
+  },
+  {
+    "arm": "qwen_fullg_lr_double",
+    "recipe": "qwen_fullg_lr_double"
+  },
+  {
+    "arm": "qwen_monly_control",
+    "recipe": "qwen_monly_control"
+  },
+  {
+    "arm": "qwen_mixed_75g_25m",
+    "recipe": "qwen_mixed_75g_25m"
+  },
+  {
+    "arm": "qwen_curriculum_g375_m125",
+    "recipe": "qwen_curriculum_g375_m125"
+  },
+  {
+    "arm": "grpo_pt",
+    "recipe": "bricknet_grpo"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd001_do010",
+    "recipe": "grid_bricknet_fullg_wd001_do010"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd001_do015",
+    "recipe": "grid_bricknet_fullg_wd001_do015"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd005_do005",
+    "recipe": "grid_bricknet_fullg_wd005_do005"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd005_do010",
+    "recipe": "grid_bricknet_fullg_wd005_do010"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd005_do015",
+    "recipe": "grid_bricknet_fullg_wd005_do015"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd010_do005",
+    "recipe": "grid_bricknet_fullg_wd010_do005"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd010_do010",
+    "recipe": "grid_bricknet_fullg_wd010_do010"
+  },
+  {
+    "arm": "grid_bricknet_fullg_wd010_do015",
+    "recipe": "grid_bricknet_fullg_wd010_do015"
+  },
+  {
+    "arm": "bricknet_fullg_lr_half",
+    "recipe": "bricknet_fullg_lr_half"
+  },
+  {
+    "arm": "bricknet_fullg_lr_double",
+    "recipe": "bricknet_fullg_lr_double"
+  },
+  {
+    "arm": "bricknet_mixed_75g_25m",
+    "recipe": "bricknet_mixed_75g_25m"
+  },
+  {
+    "arm": "bricknet_curriculum_g375_m125",
+    "recipe": "bricknet_curriculum_g375_m125"
+  },
+  {
+    "arm": "bricknet_monly_control",
+    "recipe": "bricknet_monly_control"
+  }
+]

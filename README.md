@@ -1,124 +1,97 @@
-# BrickICL
+<div align="center">
 
-Code for reference-guided LEGO assembly and independent generation with Qwen3-0.6B and BrickNet. The experiments cover Reference–Match–Answer (RMA) supervision, assembly ordering, regularization, learning-rate and curriculum studies, and GRPO with pose and physical-validity rewards.
+# BrickICL: Reference-Guided LEGO Assembly
 
-## Data access
+Sixian Shen · Zidong Ning · Shengqing Sun · Junyang Wu
 
-**Apply for the dataset through the [Google request form provided by the BrickNet authors](https://forms.gle/dm4eYSa5gh4DqzRT6).** Follow the [official BrickNet data instructions](https://github.com/kulits/BrickNet/blob/master/DATA.md) for the pretraining, supervised fine-tuning and validation splits, part metadata, and convex collision meshes.
+[Quick Start](#quick-start) | [Training](docs/TRAINING.md) | [Evaluation](eval/README.md) | [Data](DATA.md) | [BrickNet](https://github.com/kulits/BrickNet)
 
-Set `BRICKNET_DATA` to your local data directory, containing `dataset/` and `cvx/`. Data is managed separately from this code repository.
+</div>
 
-```bash
-export BRICKNET_DATA=/path/to/bricknet-data
-```
+BrickICL studies how a model uses repeated structures in an assembly to complete a missing module, and how this ability relates to independent generation. It includes repeated-module augmentation (RMA), assembly ordering (Plain/SLA), Full-G and M-only supervision, regularization, curriculum learning, and GRPO.
 
-## Environment
+## Install
 
-Use Python 3.11 or 3.12. Install [BrickNet](https://github.com/kulits/BrickNet) in the same environment, then install this project:
+Use Python 3.11 or 3.12. Install from the repository root:
 
 ```bash
-git clone https://github.com/kulits/BrickNet.git ../BrickNet
-python -m pip install -e ../BrickNet
-python -m pip install -e . -r requirements.txt
-export PYTHONPATH="$PWD/src:$(realpath ../BrickNet/src)${PYTHONPATH:+:$PYTHONPATH}"
+pip install -e ".[model,plots]"
 ```
 
-Training and sampling require a compatible CUDA/PyTorch installation. The separate GRPO environment can be set up with `bash scripts/train/grpo/runner/install_vllm_env.sh`; its vLLM dependencies are pinned in that script. Plotting aggregate results requires NumPy and Matplotlib and runs on CPU.
+The package uses [BrickNet](https://github.com/kulits/BrickNet) for the assembly representation and geometry. Model inference and training require PyTorch; CUDA is recommended. For just the assembly example and scoring, `pip install -e .` is sufficient.
 
-## Directory layout
+## Quick Start
 
-| Directory | Contents |
-| --- | --- |
-| `src/brickicl/` | Sampling, RMA preparation/training, matching, evaluation and viewer code |
-| `scripts/train/rma/` | Corpus preparation and structural assembly construction |
-| `scripts/train/assembly_order/` | Plain/SLA data preparation, training and shared pose metrics |
-| `scripts/train/qwen/` | Qwen baseline, ordering and regularization training |
-| `scripts/train/grpo/` | Active GRPO runner and pose/validity rewards |
-| `eval/` | Dataset construction, completion/independent scoring and paper plotting |
-| `RL/`, `nzd-supertry/` | Original experiment workflows, retaining their subdirectories |
-| `reproduce/`, `repro/` | Experiment drivers, parameter studies, rendering and analysis source |
-| `models/`, `runs/` | Local model files and experiment outputs |
-
-Datasets, model tensors, prediction files, result tables and generated figures are excluded from Git tracking.
-
-## Local weights
-
-[`WEIGHTS.json`](WEIGHTS.json) records the original relative paths, file sizes, SHA-256 checksums and **ordered adapter dependencies** for the paper models and GRPO ablations. For example, a BrickNet GRPO model merges Qwen3-0.6B, the official PT adapter, the SLA adapter and then the GRPO adapter, in that order.
-
-Point `BRICKICL_WEIGHTS_ROOT` to a directory containing these paths. The prepared cluster checkout is `/2023533011/limzh/shensx/BrickICL-Repro-submit-20261209`; its weight paths follow the original project layout.
+Create a small task with two repeated towers and export its input and reference models:
 
 ```bash
-export BRICKICL_WEIGHTS_ROOT=/path/to/weight-root
-python scripts/check_weights.py --list
-python scripts/check_weights.py --recipe grpo_pt --hash
-# Check all paper and ablation adapters:
-python scripts/check_weights.py --hash
+python -m brickicl demo
 ```
 
-The registry contains path and model metadata; model tensors are stored separately on the cluster.
+This writes `runs/demo/input.jsonl`, `prefix.ldr` and `reference.ldr`. Open the LDraw models in a viewer such as [LDView](https://tcobbs.github.io/ldview/).
+
+Run the released BrickNet PT baseline, score four continuations, and export the generated models:
+
+```bash
+python -m brickicl demo --generate
+```
+
+The base model and released adapter are loaded from Hugging Face on first use. The example is constructed in code and requires no dataset application. Predictions, metrics and viewable models are written under `runs/demo/`.
+
+## Generation
+
+Sample from the baseline or provide a base model and ordered adapters:
+
+```bash
+python -m brickicl generate --recipe bricknet_pt \
+    --input runs/demo/input.jsonl --output runs/completion.jsonl
+
+python -m brickicl generate --model Qwen/Qwen3-0.6B \
+    --adapter kulits/BrickNet-0.6B-PT --adapter /path/to/trained-adapter \
+    --input runs/demo/input.jsonl --output runs/completion.jsonl
+```
+
+[`configs/models.json`](configs/models.json) defines the paper model recipes, adapter merge order and checksums. Set `BRICKICL_WEIGHTS_ROOT` to use a local model directory; `python -m brickicl weights --list` lists the recipes. See [model setup](docs/MODELS.md).
+
+## Evaluation
+
+```bash
+python -m brickicl evaluate --predictions runs/completion.jsonl --output runs/scores.json
+python -m brickicl export runs/completion.jsonl --output runs/models
+```
+
+Pose F1 matches part type and symmetry-aware pose while ignoring color. Success@4 requires the first *n* new target bricks to match in part, color and pose in at least one of four samples. The supplied target brick is excluded, and later output is ignored. See [evaluation and paper figures](eval/README.md) for paired log-odds, independent generation and plotting commands.
 
 ## Training
 
-Source `scripts/env.sh` to configure `BRICKNET_DATA`, `RUNS` and `LOGS`, or set them explicitly. Entry points expose their training and input arguments through `--help`.
+Training configurations and study settings are in [`configs/`](configs/). The [training guide](docs/TRAINING.md) covers data preparation, Full-G/M-only training, Plain/SLA ordering, parameter sweeps and GRPO.
 
-| Experiment | Entry point |
+```bash
+python scripts/train.py --config configs/training/bricknet-full-g.json
+python scripts/sweep.py regularization --family qwen
+```
+
+## Data
+
+Apply for the training and validation data through the **[Google request form provided by the BrickNet authors](https://forms.gle/dm4eYSa5gh4DqzRT6)**. Follow the [official data guide](https://github.com/kulits/BrickNet/blob/master/DATA.md) and our [data preparation instructions](DATA.md).
+
+Collision evaluation uses BrickNet's convex part meshes:
+
+```bash
+python -m bricknet fetch-meshes
+```
+
+Set `BRICKNET_DATA` to use a custom directory. Datasets, checkpoints and generated outputs are stored separately from the source repository.
+
+## Code
+
+| Directory | Purpose |
 | --- | --- |
-| RMA construction | `scripts/train/rma/structural/build_structures.py`, `prepare_training.py` |
-| BrickNet Full-G / M-only | `src/brickicl/posttrain/train_fullg06.py`, `train_bricknet06.py` |
-| Plain / SLA | `scripts/train/assembly_order/training/train.py` |
-| Qwen initialization | `scripts/train/qwen/baseline/train.py` |
-| Qwen ordering | `scripts/train/qwen/assembly_order/train.py` |
-| Regularization grid | `reproduce/run_rma_grid.py` |
-| Learning rate / curriculum | `reproduce/run_lr_curriculum_study.py` |
-| GRPO | `scripts/train/grpo/runner/run_grpo.sh` |
-
-GRPO uses pose F-beta plus `GRPO_VALIDITY_WEIGHT` times the fraction of attempted new bricks that parse and avoid collisions. The main setting uses beta=2 and validity weight 0.5. Set `GRPO_VALIDITY_WEIGHT` to 0, 0.25, 0.5 or 1 for the validity ablation; the Python runner also accepts `--beta` and `--first-part`.
-
-```bash
-export SRC="$PWD"
-export BRICKNET_REPO="$(realpath ../BrickNet)"
-START="$BRICKICL_WEIGHTS_ROOT/models/BrickNet-0.6B-PT /path/to/sla/checkpoint" \
-POOL=/path/to/sft_train DEV=/path/to/dev.jsonl GRPO_VALIDITY_WEIGHT=0.5 \
-  bash scripts/train/grpo/runner/run_grpo.sh
-```
-
-## Sampling and scoring
-
-Completion inputs are JSONL records containing `id`, `source_key`, `condition`, `prefix` and `target`. Paired reference examples may additionally contain `target_long` for conditional log-odds. Both `original` and `stretched` conditions share a `source_key`.
-
-```bash
-python scripts/generate.py --recipe grpo_pt \
-  --input /path/to/completion_inputs.jsonl --samples 4 \
-  --output runs/predictions/completion.jsonl
-python eval/score.py --predictions runs/predictions/completion.jsonl \
-  --output runs/scores/completion.json
-```
-
-Pose F1 matches part type and symmetry-aware pose, ignoring color. Success@4 requires a one-to-one match in part, color and pose among the first *n* new target bricks, with at least one successful draw out of four. Output after these *n* bricks is ignored. Decoding seeds are scored separately before averaging. The supplied target brick is part of the prefix and is excluded from the scored completion.
-
-For independent generation, supply one starting brick per prefix. `--no-eos` suppresses EOS; the scorer caps the assembly at 100 total bricks and reports at most 99 new valid or collision-free bricks.
-
-```bash
-python scripts/generate.py --recipe frozen_official \
-  --input /path/to/starting_bricks.jsonl --no-eos --max-new-tokens 6400 \
-  --output runs/predictions/independent.jsonl
-python eval/score_independent.py --predictions runs/predictions/independent.jsonl \
-  --output runs/scores/independent.json
-```
-
-## Paper figures and tables
-
-Run the plotting code against your local aggregate result directory. `all_results.json` contains one record per model and test order, using the fields `arm`, `order`, `delta_log_odds`, `pose_f1`, `success_at_4_percent`, and `generation`. Optional confidence intervals and local training logs add uncertainty bands and loss curves. Model labels and hyperparameter settings are in `eval/paper/display_metadata.json`.
-
-```bash
-python scripts/plot_paper.py \
-  --results-root /path/to/local/evaluation \
-  --project-root "$BRICKICL_WEIGHTS_ROOT" \
-  --output runs/paper_plots
-```
-
-The command writes regularization heatmaps, learning-rate/curriculum panels, the ICL–IWL tradeoff figure and LaTeX table snippets. Pass `--length-stats /path/to/length_statistics.json` for length distributions and `--grpo-summary /path/to/current-dev-results.json` for GRPO ablation curves. Outputs are written to `runs/paper_plots/fig/` and `runs/paper_plots/tables/`; `paper_tables_figures.tex` assembles them into a document.
+| `src/brickicl/` | Assembly sampling, models, training utilities and scoring |
+| `scripts/` | Data preparation, training, parameter sweeps and plotting commands |
+| `configs/` | Model recipes and experiment settings |
+| `eval/` | Benchmark construction, evaluation and paper figure builders |
 
 ## Acknowledgments
 
-This project uses [BrickNet](https://github.com/kulits/BrickNet), its assembly representation and collision tools, the released BrickNet PT adapter, and [Qwen3](https://github.com/QwenLM/Qwen3). Obtain upstream data and model files according to their authors' access instructions and licenses.
+Built on [BrickNet](https://github.com/kulits/BrickNet) and [Qwen3](https://github.com/QwenLM/Qwen3). Please follow the upstream data and model licenses and cite BrickNet when using its representation, dataset or released models.

@@ -13,13 +13,13 @@ import build_v2_dfs as common
 from dfs_sampling import masked_walk
 from prepare_corpus import dfs,check_dfs,inventory
 
-ROOT=Path('runs/structural_20261114')
+ROOT=Path(os.environ.get('BRICKICL_RMA_ROOT', 'data/rma'))
 CAT=None;CAPS={};PARTS=[]
 def hash_text(s):return hashlib.sha256(s.encode()).hexdigest()
 def init():
     global CAT,CAPS,PARTS
     common.init_worker();CAT=load_catalog()
-    CAPS={int(k):v for k,v in json.loads((ROOT/'screened_bases.json').read_text()).items()}
+    CAPS={int(k):v for k,v in json.loads((ROOT/'captions.json').read_text()).items()}
     for stem in ('3024','3023','3022','3623','3710','3021','3005','3004','3003','3062b','4073'):
         pid=CAT.stem_to_id.get(stem)
         if pid is None:continue

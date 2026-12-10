@@ -30,7 +30,7 @@ CATALOG = None
 
 def init_worker():
     global TOKENIZER, CATALOG
-    TOKENIZER = AutoTokenizer.from_pretrained('Qwen/Qwen3-0.6B', local_files_only=True)
+    TOKENIZER = AutoTokenizer.from_pretrained(os.environ.get('BRICKICL_TOKENIZER','Qwen/Qwen3-0.6B'))
     CATALOG = load_catalog()
 
 
@@ -217,7 +217,7 @@ def main():
     forbidden = {fingerprint(g) for g in read_graphs(root/'val.npz.xz')}
     pools=[('sft',list(enumerate(graphs)))]
     if args.include_pt:
-        pools.append(('pt', compact_pt(root/'pt.npz.xz', Path('runs/posttrain_icl_v2/pt.cache.npz'))))
+        pools.append(('pt', compact_pt(root/'pt.npz.xz', args.out/'pt.cache.npz')))
     jobs = []
     for pool_name, candidates in pools:
         for source,g in candidates:

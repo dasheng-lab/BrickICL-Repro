@@ -1,34 +1,4 @@
-"""Stretched-reference completion prompts for GRPO v2, from sft models only. (CPU, bricknet env)
-
-r1 never saw a prompt where the reference asks for something the prior does not, so nothing rewarded following
-it (sunshq's sampled Δlog-odds fell from +2.7 to +1.8 with the first part given). These prompts are built the way
-nzd's step 8 / step 11 long-leg rows are (build_longleg.held_out_row and brickicl.sampling.edits.stretch, imported
-read only): a model with a repeated, stretchable limb, one copy held out as M, another copy last in the prefix.
-Every copy is written in one of two conditions, always as a pair, so the length of M can only be read off the
-reference:
-
-  stretched  every copy r stacked parts longer; M = the long held-out copy
-  original   the model as in the dataset;       M = the copy as built
-
-(Unlike step 11's "original" condition, M agrees with its context here: both rows are correct completions.)
-r is drawn per copy from --r (default 1-5), so the model has to count, not learn "+4".
-
-Sources, all from sft.npz.xz (val, where the step 11 / sunshq long-leg tests live, is never read). Only about 2-4%
-of models have a stretchable limb, so the pools alone are small (sft_train_v2: 473 pairs from 243 models;
-sft_dev_v2: about 12 pairs):
-  dev check  --rest-of sft_train_v2 --n-models 4000: sft models drawn (seeded) from those outside the training pool
-  training   --pool sft_train_v2 --extra-models N --exclude sft_dev_v2 <dev build>: the pool plus N other sft
-             models, none of them in the dev test's pool or in the dev check Each row has the fields of a step 5 test row
-plus kind "stretch", condition, r, and the extra part (extra_part, as brickicl.eval.match.realize names it;
-n_extra = its count in this row's M, n_extra_long = its count in the long M), so the trainer can report the
-long-feature hit rate (generated count of the extra part >= n_extra_long, sunshq's rule) per condition.
-
-Usage (from ~/RL, `source env.sh`):
-  python step9_grpo/build_stretch_prompts.py --rest-of $NZD_RUNS/sft_train_v2 --n-models 4000 --out runs/stretch/dev.jsonl
-  python step9_grpo/build_stretch_prompts.py --pool $NZD_RUNS/sft_train_v2 --extra-models 40000 \\
-      --exclude $NZD_RUNS/sft_dev_v2 runs/stretch/dev.jsonl --out runs/stretch/train.jsonl
-"""
-
+"""Build paired original/stretched completion prompts from disjoint source assemblies."""
 import argparse
 import json
 import os
@@ -40,8 +10,8 @@ from pathlib import Path
 import numpy as np
 
 SRC = Path(os.environ.get("SRC", str(Path(__file__).resolve().parents[4])))
-NZD = SRC / "nzd-supertry"
-for p in (SRC, NZD / "step2_sampler", NZD / "step8_shared_test"):
+ORDER = SRC / "scripts/train/assembly_order"
+for p in (SRC, ORDER / "sampling", ORDER / "shared_test"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -59,7 +29,7 @@ def init(args):
 
 
 def guarded_rows_of(gid):
-    """rows_of, with a model that nzd's code cannot handle (an unknown part id, ...) skipped and counted."""
+    """rows_of, with a model that code cannot handle (an unknown part id, ...) skipped and counted."""
     try:
         return rows_of(gid)
     except Exception as e:  # noqa: BLE001
@@ -137,7 +107,7 @@ def main():
     ap.add_argument("--n-models", type=int, default=4000, help="--rest-of: how many other sft models")
     ap.add_argument("--extra-models", type=int, default=0, help="--pool: add this many sft models outside it")
     ap.add_argument("--exclude", nargs="*", default=[], help="pool folders or earlier builds whose models to skip")
-    ap.add_argument("--graphs", default=str(SRC / "baseline/bricknet/data/dataset/sft.npz.xz"))
+    ap.add_argument("--graphs", default=str(SRC / "data/bricknet/dataset/sft.npz.xz"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--r", type=int, nargs="+", default=[1, 2, 3, 4, 5], help="stacked parts added, drawn per copy")
     ap.add_argument("--max-size", type=int, default=12, help="largest copy before stretching (as step 8)")
@@ -176,7 +146,7 @@ def main():
             rows += r
             skipped += s
     write_jsonl(args.out, rows)
-    ext = [NZD / "step8_shared_test/build_longleg.py", SRC / "brickicl/sampling/edits.py",
+    ext = [ORDER / "shared_test/build_longleg.py", SRC / "src/brickicl/sampling/edits.py",
            SRC / "brickicl/sampling/build_stretch.py", SRC / "brickicl/sampling/missing.py"]
     write_run_config(Path(args.out).parent, args, ext, name=f"run_config.{Path(args.out).stem}.json")
     st = [r for r in rows if r["condition"] == "stretched"]

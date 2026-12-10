@@ -7,7 +7,7 @@ from pathlib import Path
 import bricknet
 
 SRC = Path(os.environ.get("SRC", str(Path(__file__).resolve().parents[4])))
-STEP11 = SRC / "scripts/train/assembly_order/metrics"
+METRICS = SRC / "scripts/train/assembly_order/metrics"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -15,16 +15,16 @@ from bricknet.score import score_text  # noqa: E402
 
 from brickicl.eval.match import realize  # noqa: E402,F401  (re-exported: callers cache realize(prefix + target))
 
-_spec = importlib.util.spec_from_file_location("step11_metrics", STEP11 / "metrics.py")
+_spec = importlib.util.spec_from_file_location("assembly_order_metrics", METRICS / "metrics.py")
 _m = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_m)
 score_completion, pose_f1, parses = _m.score_completion, _m.pose_f1, _m.parses
 
 MAX_PARTS = 100
 
-# files outside ~/RL whose content decides a reward; hashed into every run_config.json (common/io.py)
+# Source files hashed into the training run configuration.
 EXTERNAL = [
-    STEP11 / "metrics.py",
+    METRICS / "metrics.py",
     SRC / "src" / "brickicl" / "eval" / "match.py",
     Path(bricknet.__file__).resolve().parent / "score.py",
     Path(bricknet.__file__).resolve().parent / "collision.py",
@@ -33,7 +33,7 @@ EXTERNAL = [
 
 
 def f_beta(sample, n_target, beta=1.0, key="m_pose"):
-    """(1 + b^2) m / (b^2 n_t + n_p); beta=1 is step 11's pose_f1 (2 m / (n_p + n_t))."""
+    """(1 + b^2) m / (b^2 n_t + n_p); beta=1 is the shared pose_f1 (2 m / (n_p + n_t))."""
     b2 = beta * beta
     return (1 + b2) * sample[key] / (b2 * n_target + sample["n_generated"])
 
@@ -42,7 +42,7 @@ def completion(prefix, target, text, n_prefix, k, ref=None, colour=False, beta=1
     """Quantities of one completion and its reward. ref: optional cached realize(prefix + target).
 
     reward = F-beta (pose, or pose and colour with colour=True) if the text parses, else `fail`.
-    f1 and f1_color are always the step 11 F1, whatever beta, so runs with different rewards compare."""
+    f1 and f1_color are always the shared F1, whatever beta, so runs with different rewards compare."""
     s = score_completion(prefix, target, text, n_prefix, ref)
     s["f1"] = pose_f1(s, k)
     s["f1_color"] = pose_f1(s, k, "m_pose_color")

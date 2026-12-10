@@ -1,42 +1,9 @@
-"""Step 9: GRPO on completion prompts, from the merged start model. Rollouts with vLLM, updates of a new LoRA in the
-same process, scoring on CPU workers. (GPU, vllm environment)
+"""Train a new LoRA with grouped vLLM rollouts and a reference-policy KL penalty.
 
-One step:
-  1. draw --gen-prompts training prompts (|M| <= --max-k, the fixed seeded order of common.sampling.prompts) and
-     sample --n completions each with vLLM and the current adapter, under the protocol of step 3 / step 11:
-     temperature 1, top-k 20, top-p 0.95, stop only at the tokenizer's EOS (allowed from the first token),
-     at most 64 (|M| + --extra-parts) + 32 new tokens;
-  2. score them with common.rewards.completion (pose F-beta plus weighted geometric validity);
-  3. keep only groups whose rewards differ (the rest give no gradient); while fewer than --min-groups are kept,
-     sample another round (at most --max-draws); all kept groups go into the batch (about 27 of 64 in the pilot);
-  4. advantage = reward - group mean (no division by the group std); one gradient step on
-        sum over kept tokens of [ -A * logp + kl * k3(ref, logp) ] / number of kept tokens
-     (one update per batch, so the PPO ratio is 1 and needs no clipping; ref = the start model, i.e. the adapter
-     turned off; k3 = exp(ref - logp) - (ref - logp) - 1);
-  5. save the adapter and load it into vLLM for the next step.
-
-Every --save-every steps (and at the end): <out>/checkpoint-<step>/ (adapter, optimizer, state) and the dev test
-sampled with --dev-n samples per prompt into <out>/dev/step-<step>.jsonl, in the format of step 11's eval_free.py,
-so step7_eval/select_checkpoint.py reads it directly. <out>/log.jsonl has one line per step; <out>/summary.json is
-written at the end (step 7 needs it). --resume continues from the last checkpoint.
-
-The adapter is trained on top of the merged start model (merge_start.py), so for step 7 the arm is
-"start adapters + checkpoint-<step>", like the RFT arms.
-
-v2 options (all off by default, so the defaults are r1; run_grpo.sh PRESET=v2 turns them on; why: README):
-  --beta B           reward F-beta (pose) instead of F1: B > 1 makes stopping short cost more than writing too much
-  --fail-reward X    reward of a completion that does not parse or is empty (r1: 0, the same as a wrong one)
-  --loss-norm        batch: divide the summed token loss by this batch's token count (r1);
-                     const: by --norm-tokens, a fixed number, so the step size does not grow as outputs get shorter;
-                     seq:   average over each sample's own tokens, then over samples (original GRPO)
-  --stretch F        stretched-reference prompts (build_stretch_prompts.py), --stretch-frac of every draw, both
-                     conditions of a pair in the same draw
-  --stretch-dev F    the same kind of prompts from other sft models, sampled with the dev test at every checkpoint:
-                     long-feature hit rate per condition and sunshq's sampled Δlog-odds, into dev.jsonl
-
-Usage (from ~/RL, after `ENV_NAME=vllm source env.sh`): see run_grpo.sh.
+Rewards combine pose F-beta with physical validity. Group-centered advantages
+are applied in one update per rollout batch; --loss-norm controls normalization.
+Checkpoints store adapters, optimizer state and development samples.
 """
-
 import argparse
 import json
 import math
@@ -63,7 +30,7 @@ def cap_tokens(k, extra):
 
 def score_group(job):
     """CPU worker: rewards.completion for every sample of one prompt (and, for a stretched-reference prompt, how
-    many of the extra part it writes and whether that reaches the long copy's count: sunshq's long-feature hit)."""
+    many of the extra part it writes and whether that reaches the long copy's count: long-feature hit)."""
     r, comps, beta, fail = job
     ref = rewards.realize(r["prefix"] + r["target"])
     out = []
@@ -82,7 +49,7 @@ def jobs(rows, comps, args):
 
 
 def give_first_part(r):
-    """sunshq's "first part given" (p1): M's first part (its two lines) moves from the target to the end of the
+    """"first part given" (p1): M's first part (its two lines) moves from the target to the end of the
     prefix, so the model writes the other k - 1 parts. Rows with k = 1 have nothing left and are dropped (None)."""
     lines = r["target"].splitlines(keepends=True)
     assert len(lines) == 2 * r["k"], (r.get("pair"), len(lines), r["k"])
@@ -94,7 +61,7 @@ def give_first_part(r):
 
 def give_first_part_pairs(rows):
     """give_first_part for stretched-reference rows: the extra-part counts are recounted on the shorter targets
-    (n_extra_long = the stretched row's count, as sunshq's p1 threshold), and a pair is kept only whole."""
+    (n_extra_long = the stretched row's count, as p1 threshold), and a pair is kept only whole."""
     by = {}
     for r in rows:
         by.setdefault((r["source"], r["sample_index"]), {})[r["condition"]] = give_first_part(r)
@@ -278,7 +245,7 @@ def logodds(k, n):
 
 def stretch_stats(groups):
     """Stretched-reference prompts: per condition the long-feature hit rate and the extra parts written, and
-    sunshq's sampled Δlog-odds (mean over copies of logodds(hits | stretched) - logodds(hits | original))."""
+    sampled Δlog-odds (mean over copies of logodds(hits | stretched) - logodds(hits | original))."""
     by = {}
     for r, g in groups:
         if "condition" in r:
@@ -359,7 +326,7 @@ def main():
     ap.add_argument("--stretch-frac", type=float, default=0.25, help="share of every draw taken from --stretch")
     ap.add_argument("--stretch-dev", help="stretched-reference dev prompts, sampled at every checkpoint")
     ap.add_argument("--first-part", action="store_true",
-                    help="give M's first part in the prompt (sunshq's p1) in training, dev and stretched prompts")
+                    help="give M's first part in the prompt (p1) in training, dev and stretched prompts")
     args = ap.parse_args()
 
     import torch

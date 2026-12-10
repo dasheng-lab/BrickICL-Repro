@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "initial_adapters": [],
+  "data": {
+    "G": "data/rma/cache/PT_G",
+    "M": "data/rma/cache/PT_M"
+  },
+  "schedule": "data/rma/PT_schedule.jsonl",
+  "dev_selection": "data/rma/PT_dev_selection.json",
+  "seed": 42,
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.03,
+  "micro_batch": 4,
+  "gradient_accumulation": 8,
+  "max_grad_norm": 1.0,
+  "eval_steps": 250,
+  "gradient_checkpointing": true,
+  "weight_g": 1.0,
+  "lora": {
+    "rank": 64,
+    "alpha": 128,
+    "dropout": 0.05
+  },
+  "name": "qwen-full-g",
+  "output_dir": "runs/qwen-full-g",
+  "initialization": "RAW_QWEN3"
+}

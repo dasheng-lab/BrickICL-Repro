@@ -31,6 +31,6 @@ fi
 export PYTHONPATH=$RFT:$SRC/src:$BRICKNET_SRC${PYTHONPATH:+:$PYTHONPATH}
 export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
-[ -w /tmp ] || export TMPDIR=${TMPDIR:-$HOME/.cache/tmp}  # /tmp is read only on limzhmac
+[ -w /tmp ] || export TMPDIR=${TMPDIR:-$HOME/.cache/tmp}
 mkdir -p "$RUNS" "$LOGS" ${TMPDIR:+"$TMPDIR"}
 cd "$RFT"

@@ -2,11 +2,11 @@
 
 Same sampling and scoring as grpo.py's in-training check (Sampler, score_group, stretch_stats; --dev-n samples,
 seed + 7), so the numbers line up with runs that had --stretch-dev. Writes <run>/dev_stretch/step-<s>.jsonl and
-<run>/dev_stretch.jsonl, and prints per checkpoint: long-feature hits per condition, sunshq's Δlog-odds with a 95%
+<run>/dev_stretch.jsonl, and prints per checkpoint: long-feature hits per condition, Δlog-odds with a 95%
 interval (2000 resamples of the pairs, seed 0), stopped-before-target and empty rates, F1 reward.
 
 Rewards are recorded under --beta / --fail-reward as given (default r1's: F1, 0), F1 always.
---first-part gives M's first part in the prompt (sunshq's p1, grpo.py's --first-part), writing dev_stretch_p1/;
+--first-part gives M's first part in the prompt (p1, grpo.py's --first-part), writing dev_stretch_p1/;
 --dev-test also samples the ordinary dev test the same way (dev_p1/ or dev_free/), to compare with a run's dev/.
 
 Usage (from ~/RL, `ENV_NAME=vllm source env.sh`):

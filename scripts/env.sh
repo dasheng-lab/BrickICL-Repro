@@ -21,6 +21,6 @@ export RUNS=${RUNS:-$REPO/runs}
 export LOGS=${LOGS:-$REPO/logs}
 export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
-[ -w /tmp ] || export TMPDIR=${TMPDIR:-$HOME/.cache/tmp}  # some shared containers have a read-only /tmp
+[ -w /tmp ] || export TMPDIR=${TMPDIR:-$HOME/.cache/tmp}
 mkdir -p "$RUNS" "$LOGS" ${TMPDIR:+"$TMPDIR"}
 cd "$REPO"

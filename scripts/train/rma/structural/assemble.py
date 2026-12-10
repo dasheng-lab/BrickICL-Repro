@@ -1,3 +1,4 @@
+import os
 """Build four new caches using geometry-unique normal/modified records; no deletion or old caches."""
 import hashlib,json,math
 from collections import Counter,defaultdict,deque
@@ -5,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-ROOT=Path('runs/structural_20261114')
+ROOT=Path(os.environ.get('BRICKICL_RMA_ROOT', 'data/rma'))
 PREFERRED={'PT':{'v2':20000,'v3':50000},'SFT':{'v2':10000,'v3':60000}}
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -80,7 +81,7 @@ def main():
         assert sum(r['condition']=='modified' for r in v2+v3)>35000
     for (mode,version,split),rows in selection.items():
         for r in rows:lookup[r['pool'],version,split,r['i']].append(mode)
-    tok=AutoTokenizer.from_pretrained('Qwen/Qwen3-0.6B',local_files_only=True)
+    tok=AutoTokenizer.from_pretrained(os.environ.get('BRICKICL_TOKENIZER','Qwen/Qwen3-0.6B'))
     totals=Counter();supervised=Counter();conditions=Counter();caption_examples=[];manifest=[]
     families=defaultdict(set)
     for version in ('v2','v3'):

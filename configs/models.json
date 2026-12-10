@@ -1,0 +1,2535 @@
+{
+  "schema_version": 1,
+  "base_model": {
+    "path": "models/Qwen3-0.6B",
+    "huggingface_id": "Qwen/Qwen3-0.6B"
+  },
+  "recipes": {
+    "bricknet_curriculum_g375_m125": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_curriculum_g375_m125/checkpoint-000500"
+      ]
+    },
+    "bricknet_fullg_lr_double": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_fullg_lr_double/checkpoint-000500"
+      ]
+    },
+    "bricknet_fullg_lr_half": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_fullg_lr_half/checkpoint-000500"
+      ]
+    },
+    "bricknet_mixed_75g_25m": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_mixed_75g_25m/checkpoint-000500"
+      ]
+    },
+    "bricknet_monly_control": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_monly_control/checkpoint-000500"
+      ]
+    },
+    "qwen_rma_full_g_750": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_rma_full_g_750/checkpoint-000750"
+      ]
+    },
+    "qwen_rma_m_only": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_rma_m_only/checkpoint-000750"
+      ]
+    },
+    "bricknet_pt": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT"
+      ]
+    },
+    "bricknet_rma_full_g": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_rma_full_g/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd001_do010": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd001_do010/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd001_do015": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd001_do015/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd005_do005": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd005_do005/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd005_do010": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd005_do010/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd005_do015": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd005_do015/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd010_do005": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd010_do005/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd010_do010": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd010_do010/checkpoint-000500"
+      ]
+    },
+    "grid_bricknet_fullg_wd010_do015": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/grid_bricknet_fullg_wd010_do015/checkpoint-000500"
+      ]
+    },
+    "grid_qwen_fullg_wd001_do005": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd001_do005/checkpoint-001500"
+      ]
+    },
+    "grid_qwen_fullg_wd001_do010": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd001_do010/checkpoint-001250"
+      ]
+    },
+    "grid_qwen_fullg_wd001_do015": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd001_do015/checkpoint-001500"
+      ]
+    },
+    "grid_qwen_fullg_wd005_do005": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd005_do005/checkpoint-001000"
+      ]
+    },
+    "grid_qwen_fullg_wd005_do010": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd005_do010/checkpoint-000750"
+      ]
+    },
+    "grid_qwen_fullg_wd005_do015": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd005_do015/checkpoint-000750"
+      ]
+    },
+    "grid_qwen_fullg_wd010_do005": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd010_do005/checkpoint-001000"
+      ]
+    },
+    "grid_qwen_fullg_wd010_do010": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/grid_qwen_fullg_wd010_do010/checkpoint-001250"
+      ]
+    },
+    "bricknet_grpo": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/bricknet_grpo/checkpoint-000400"
+      ]
+    },
+    "bricknet_sla": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000"
+      ]
+    },
+    "bricknet_plain": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_plain/checkpoint-001750"
+      ]
+    },
+    "bricknet_rma_m_only": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_rma_m_only/checkpoint-000750"
+      ]
+    },
+    "qwen_curriculum_g375_m125": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_curriculum_g375_m125/checkpoint-000500"
+      ]
+    },
+    "qwen_fullg_center": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_fullg_center/checkpoint-000500"
+      ]
+    },
+    "qwen_fullg_lr_double": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_fullg_lr_double/checkpoint-000500"
+      ]
+    },
+    "qwen_fullg_lr_half": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_fullg_lr_half/checkpoint-000500"
+      ]
+    },
+    "qwen_mixed_75g_25m": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_mixed_75g_25m/checkpoint-000500"
+      ]
+    },
+    "qwen_monly_control": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_monly_control/checkpoint-000500"
+      ]
+    },
+    "qwen_official": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_official/checkpoint-002188"
+      ]
+    },
+    "qwen_order_masked": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_order_masked/checkpoint-002211"
+      ]
+    },
+    "qwen_order_plain": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_order_plain/checkpoint-002211"
+      ]
+    },
+    "qwen_regularized_1000": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_regularized_1000/checkpoint-001000"
+      ]
+    },
+    "qwen_regularized_1500": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/adapters/qwen_regularized_1500/checkpoint-001500"
+      ]
+    },
+    "grpo_early_f1_step0": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step0/checkpoint-000000"
+      ]
+    },
+    "grpo_early_f1_step100": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step100/checkpoint-000100"
+      ]
+    },
+    "grpo_early_f1_step150": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step150/checkpoint-000150"
+      ]
+    },
+    "grpo_early_f1_step200": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step200/checkpoint-000200"
+      ]
+    },
+    "grpo_early_f1_step250": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step250/checkpoint-000250"
+      ]
+    },
+    "grpo_early_f1_step300": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step300/checkpoint-000300"
+      ]
+    },
+    "grpo_early_f1_step350": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step350/checkpoint-000350"
+      ]
+    },
+    "grpo_early_f1_step400": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step400/checkpoint-000400"
+      ]
+    },
+    "grpo_early_f1_step50": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f1_step50/checkpoint-000050"
+      ]
+    },
+    "grpo_early_f2_step0": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step0/checkpoint-000000"
+      ]
+    },
+    "grpo_early_f2_step100": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step100/checkpoint-000100"
+      ]
+    },
+    "grpo_early_f2_step150": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step150/checkpoint-000150"
+      ]
+    },
+    "grpo_early_f2_step200": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step200/checkpoint-000200"
+      ]
+    },
+    "grpo_early_f2_step250": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step250/checkpoint-000250"
+      ]
+    },
+    "grpo_early_f2_step300": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step300/checkpoint-000300"
+      ]
+    },
+    "grpo_early_f2_step350": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step350/checkpoint-000350"
+      ]
+    },
+    "grpo_early_f2_step400": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step400/checkpoint-000400"
+      ]
+    },
+    "grpo_early_f2_step50": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_early_f2_step50/checkpoint-000050"
+      ]
+    },
+    "grpo_lambda0_step0": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step0/checkpoint-000000"
+      ]
+    },
+    "grpo_lambda0_step100": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step100/checkpoint-000100"
+      ]
+    },
+    "grpo_lambda0_step150": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step150/checkpoint-000150"
+      ]
+    },
+    "grpo_lambda0_step200": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step200/checkpoint-000200"
+      ]
+    },
+    "grpo_lambda0_step250": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step250/checkpoint-000250"
+      ]
+    },
+    "grpo_lambda0_step300": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step300/checkpoint-000300"
+      ]
+    },
+    "grpo_lambda0_step350": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step350/checkpoint-000350"
+      ]
+    },
+    "grpo_lambda0_step400": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step400/checkpoint-000400"
+      ]
+    },
+    "grpo_lambda0_step50": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda0_step50/checkpoint-000050"
+      ]
+    },
+    "grpo_lambda025_step0": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step0/checkpoint-000000"
+      ]
+    },
+    "grpo_lambda025_step100": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step100/checkpoint-000100"
+      ]
+    },
+    "grpo_lambda025_step150": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step150/checkpoint-000150"
+      ]
+    },
+    "grpo_lambda025_step200": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step200/checkpoint-000200"
+      ]
+    },
+    "grpo_lambda025_step250": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step250/checkpoint-000250"
+      ]
+    },
+    "grpo_lambda025_step300": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step300/checkpoint-000300"
+      ]
+    },
+    "grpo_lambda025_step350": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step350/checkpoint-000350"
+      ]
+    },
+    "grpo_lambda025_step400": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step400/checkpoint-000400"
+      ]
+    },
+    "grpo_lambda025_step50": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda025_step50/checkpoint-000050"
+      ]
+    },
+    "grpo_lambda1_step0": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step0/checkpoint-000000"
+      ]
+    },
+    "grpo_lambda1_step100": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step100/checkpoint-000100"
+      ]
+    },
+    "grpo_lambda1_step150": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step150/checkpoint-000150"
+      ]
+    },
+    "grpo_lambda1_step200": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step200/checkpoint-000200"
+      ]
+    },
+    "grpo_lambda1_step250": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step250/checkpoint-000250"
+      ]
+    },
+    "grpo_lambda1_step300": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step300/checkpoint-000300"
+      ]
+    },
+    "grpo_lambda1_step350": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step350/checkpoint-000350"
+      ]
+    },
+    "grpo_lambda1_step50": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda1_step50/checkpoint-000050"
+      ]
+    },
+    "grpo_lambda05_step0": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step0/checkpoint-000000"
+      ]
+    },
+    "grpo_lambda05_step100": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step100/checkpoint-000100"
+      ]
+    },
+    "grpo_lambda05_step150": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step150/checkpoint-000150"
+      ]
+    },
+    "grpo_lambda05_step200": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step200/checkpoint-000200"
+      ]
+    },
+    "grpo_lambda05_step250": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step250/checkpoint-000250"
+      ]
+    },
+    "grpo_lambda05_step300": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step300/checkpoint-000300"
+      ]
+    },
+    "grpo_lambda05_step350": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step350/checkpoint-000350"
+      ]
+    },
+    "grpo_lambda05_step400": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/bricknet_grpo/checkpoint-000400"
+      ]
+    },
+    "grpo_lambda05_step50": {
+      "base": "models/Qwen3-0.6B",
+      "adapters": [
+        "models/BrickNet-0.6B-PT",
+        "models/adapters/bricknet_grpo/checkpoint-002000",
+        "models/adapters/grpo_lambda05_step50/checkpoint-000050"
+      ]
+    }
+  },
+  "weights": [
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422528,
+      "sha256": "9073be9ee47c77085387561113e912e29ac53a71d49fcb20205e598f47d2f553",
+      "path": "models/BrickNet-0.6B-PT",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      },
+      "huggingface_id": "kulits/BrickNet-0.6B-PT"
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "448da9fafac021bd63621b8acc8dc784e5d53c1bf851de8834f6b0875033f6e5",
+      "path": "models/adapters/grpo_early_f1_step0/checkpoint-000000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "50ad9211933fa7084c0adeceb17fa3a4cb73e80df11ccb341540163d202c20cc",
+      "path": "models/adapters/grpo_early_f1_step100/checkpoint-000100",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "db494f7fffcea37f31fa3d58a2fe09c044b1b95f6e35b435a249c97ebf47fb85",
+      "path": "models/adapters/grpo_early_f1_step150/checkpoint-000150",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "f81d1fcae1aa61d49a7d4f0b27b4fcc43d03cfe3ba575fff0c662c9ffdf97585",
+      "path": "models/adapters/grpo_early_f1_step200/checkpoint-000200",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "7578efc77423e42636b2b5a686c6a8c56f1d2155cdee6aeaf781c3ce48094fb0",
+      "path": "models/adapters/grpo_early_f1_step250/checkpoint-000250",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "30e7acac722dee11ea24d4245312c8cdf830d6886a4f0f580294667290aea710",
+      "path": "models/adapters/grpo_early_f1_step300/checkpoint-000300",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "e47a8b3ecb54be4a626e216f7d47b9078ac9e151ff17f54b93c655a1e08dbc2b",
+      "path": "models/adapters/grpo_early_f1_step350/checkpoint-000350",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "3799267109eeae744f6510989f615d075128f72a687cbdd1ce5ffeeaf610a397",
+      "path": "models/adapters/grpo_early_f1_step400/checkpoint-000400",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "09ef84f82e4a622ecb20ecb37a55316df27888ddb819dc5665a497e7bffbb2fd",
+      "path": "models/adapters/grpo_early_f1_step50/checkpoint-000050",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "1ff3a92fcb2f2c2fe6511697b06a66ddc6f7f473f1e630e4612a67cc858191bf",
+      "path": "models/adapters/grpo_early_f2_step0/checkpoint-000000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "18ff6143e56b0812cc114342c5df8bef04e48cf94f445da7eeaa1b80645734cb",
+      "path": "models/adapters/grpo_early_f2_step100/checkpoint-000100",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "61c498b6dc469b70a13e924c7aeb6afa04f3d5aeb1d654fa25ed9878abbb6f9f",
+      "path": "models/adapters/grpo_early_f2_step150/checkpoint-000150",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "600d908956bde5f90f3f734fc7475be4495db0d5e683d585ddcb2f314a33ef5d",
+      "path": "models/adapters/grpo_early_f2_step200/checkpoint-000200",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "9fcb833517f436d637af5d684820fecee2cfb0576d5dea58ac8a8c86df900811",
+      "path": "models/adapters/grpo_early_f2_step250/checkpoint-000250",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "878c327719d9082c8c02cd6ecb2122b48464a80c7b2c4a2fd3c340a53d2a1061",
+      "path": "models/adapters/grpo_early_f2_step300/checkpoint-000300",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "778f45457b1efa51e9156016062089f4da3bad6e302c32b7a203f6c764a9e17d",
+      "path": "models/adapters/grpo_early_f2_step350/checkpoint-000350",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "0c8ad56be84487661c026cd6a00273e32e622ceb4f7b64368eea370486c46a97",
+      "path": "models/adapters/grpo_early_f2_step400/checkpoint-000400",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "79cdf9ba31561cbb77aff941651c9193f50de5e3dcd701b0d5bab76e701eba35",
+      "path": "models/adapters/grpo_early_f2_step50/checkpoint-000050",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "136b3f2f0716ed4c9ee7388c6e94fcdbe0a5c49acf0b9a0ed5740fee71216bcc",
+      "path": "models/adapters/grpo_lambda0_step0/checkpoint-000000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "2b160cc54ef6cc29e561d3415a8eb5a4b4d7238d684f27196073f3341344bc8a",
+      "path": "models/adapters/grpo_lambda0_step100/checkpoint-000100",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "1834436fdd13ec2cc36277e82779ea9a0cd15786f192f7c641e268a1e2ff525f",
+      "path": "models/adapters/grpo_lambda0_step150/checkpoint-000150",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "e77073858cc2bf4bc86654cdf58667ec099efc9568b4e01c6c5b95c5d099c59e",
+      "path": "models/adapters/grpo_lambda0_step200/checkpoint-000200",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "8f8a7d5e28c6a1cf63ca185be68782ba4ea1ad0cc12a25e490fea2f16e8d1014",
+      "path": "models/adapters/grpo_lambda0_step250/checkpoint-000250",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "66bbe78f115190b056f49c4283a3dc0d4a92ff4170fea0eb887524d20118c087",
+      "path": "models/adapters/grpo_lambda0_step300/checkpoint-000300",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "44a3c2702d5b162c47282616e701431ccfff2b570d53c950e096ee6d3ae651c1",
+      "path": "models/adapters/grpo_lambda0_step350/checkpoint-000350",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "43ef7e4da7364c4b67f1f4b1895118c1812d1c59c3b00eeca320f3b78c92f82e",
+      "path": "models/adapters/grpo_lambda0_step400/checkpoint-000400",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "10649a3d5458cb7f224b5004cefc609759d39f7bfef205c01426a7297b11fa80",
+      "path": "models/adapters/grpo_lambda0_step50/checkpoint-000050",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "95e86023c1602e35b92165dfa02dfe3bb3f11df4c221ac5ba008c1786cbd7751",
+      "path": "models/adapters/grpo_lambda025_step0/checkpoint-000000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "009d4364f21c9e8cfd5bb424b0f72ad8d28c84d64f269a4dc58abb6648356f49",
+      "path": "models/adapters/grpo_lambda025_step100/checkpoint-000100",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "302baea115dde94d8161f2322a69b41ddec091e73992d4ee69f933f6c7b33198",
+      "path": "models/adapters/grpo_lambda025_step150/checkpoint-000150",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "ce5717cc7a7cf52e3c813d61a113dc32342c636ac8548ed676ca5e3f53665725",
+      "path": "models/adapters/grpo_lambda025_step200/checkpoint-000200",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "197cec888f4f44559e539809d2825b4d4b79679d8c962c105bbefee72a7d434b",
+      "path": "models/adapters/grpo_lambda025_step250/checkpoint-000250",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "0c5b6be326440f28b1c5f7513b44bc3a4761affc80c943d8010d04d9ba05fb85",
+      "path": "models/adapters/grpo_lambda025_step300/checkpoint-000300",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "75168b9df37886e6a400937d825a0a0a173645d19cee672fa72159ddfa98384f",
+      "path": "models/adapters/grpo_lambda025_step350/checkpoint-000350",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "d5bc190748a6629023089073fcf8ba63349a53a3a072ffc85254fcf91e90be39",
+      "path": "models/adapters/grpo_lambda025_step400/checkpoint-000400",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "c8d926de7c25b0f2cc148f0447914f9c44f646a7fc3fbd23710e6b8878462abc",
+      "path": "models/adapters/grpo_lambda025_step50/checkpoint-000050",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "951f26586f12865f681602b13a907d9caf506ee7a4cfb11c2a6a336e325f678b",
+      "path": "models/adapters/grpo_lambda1_step0/checkpoint-000000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "bdf924fefa536de0cd1650d5806d283ecd2ebf9da5047d9618bcfd43f6239c95",
+      "path": "models/adapters/grpo_lambda1_step100/checkpoint-000100",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "7aa1aecce84f3243829353064c9ec6bc6903dfda161fc8d7dc63b824d834dc4e",
+      "path": "models/adapters/grpo_lambda1_step150/checkpoint-000150",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "47944f8d406e985c9dcfca64f77dcbeb89cbee002ad8bbfeb4bb59a43d057ab6",
+      "path": "models/adapters/grpo_lambda1_step200/checkpoint-000200",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "6d39e8b2e6a94a0404f66a124861649359bba6daf560c0fe3d0a50d4556fdae4",
+      "path": "models/adapters/grpo_lambda1_step250/checkpoint-000250",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "f65df76d7fa490af5d7378d6bca1e2781c2fa6b9445bee7c7ab12cf2b2a097b6",
+      "path": "models/adapters/grpo_lambda1_step300/checkpoint-000300",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "61888b0acea8ee019c879a164cf77edda879641894a26cacf21c999b1e37f4e3",
+      "path": "models/adapters/grpo_lambda1_step350/checkpoint-000350",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "0964eaad879030a9eb11e06f5748c34bc2cea70b63eaf88f7a38095193a4a776",
+      "path": "models/adapters/grpo_lambda1_step50/checkpoint-000050",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "e20836cf8b372e4b7e85dd318322d1293c511b541148e06dbf68d665b2761ee0",
+      "path": "models/adapters/bricknet_rma_full_g/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "up_proj",
+          "k_proj",
+          "o_proj",
+          "gate_proj",
+          "q_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "ba67d16ce97954eab81b9fbee63a66c5e5705398a3df2c4157712adb94f0a57d",
+      "path": "models/adapters/bricknet_rma_m_only/checkpoint-000750",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "down_proj",
+          "k_proj",
+          "o_proj",
+          "gate_proj",
+          "q_proj",
+          "up_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "694a7bf53a763a9962afb6f6b34fdfb5183a9d59b44074ea7ddd9d2391158382",
+      "path": "models/adapters/qwen_order_masked/checkpoint-002211",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "up_proj",
+          "q_proj",
+          "down_proj",
+          "gate_proj",
+          "v_proj",
+          "o_proj",
+          "k_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "08a4498db71aa3f1c3ebb442ac3076cd579c4715ee48f3a130e57990f173a5d4",
+      "path": "models/adapters/qwen_order_plain/checkpoint-002211",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "up_proj",
+          "o_proj",
+          "v_proj",
+          "q_proj",
+          "k_proj",
+          "down_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "392c45132e46e738eb8aa700fdc24d1197c7baec929b19530902eb8c63c9f438",
+      "path": "models/adapters/qwen_rma_full_g_750/checkpoint-000750",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "q_proj",
+          "gate_proj",
+          "v_proj",
+          "k_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "5b4e4504e5146e7cf16e52ebe6d8c8f72debcec28ab58ec2886d5251a5c1f125",
+      "path": "models/adapters/grid_qwen_fullg_wd001_do005/checkpoint-001500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "q_proj",
+          "gate_proj",
+          "v_proj",
+          "k_proj",
+          "o_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "ac08754952c19e5774e1edf905c091f27bbd3844f7681339ca22c2df141e203c",
+      "path": "models/adapters/qwen_rma_m_only/checkpoint-000750",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "gate_proj",
+          "o_proj",
+          "up_proj",
+          "v_proj",
+          "k_proj",
+          "q_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "c0db9e189099e182c9f4ddf0289f807f5ad69769b13cd0031806caf2b7d8177a",
+      "path": "models/adapters/bricknet_grpo/checkpoint-002000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32.0,
+        "target_modules": [
+          "up_proj",
+          "v_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "012d19943a14b781e350c7bbe2c72849a6a33f13d1a3125a3b2b74f572be7f28",
+      "path": "models/adapters/bricknet_plain/checkpoint-001750",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32.0,
+        "target_modules": [
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "v_proj",
+          "k_proj",
+          "gate_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "f0b7798ebffc1fe8802539c171893a0cdc7bc455992b5fdd4a853679646745d6",
+      "path": "models/adapters/grpo_lambda05_step0/checkpoint-000000",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "007e9a47fcd6c3275949860b8f826ddfce871c120e2cc840cdb187ac9cc84963",
+      "path": "models/adapters/grpo_lambda05_step100/checkpoint-000100",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "9d95d6df4bc6a0bf80c52437c417c63e3f15ee0218d9709f38e99f092bc9d94b",
+      "path": "models/adapters/grpo_lambda05_step150/checkpoint-000150",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "f57f8519a29b2501632dd9115060f73dde9948e0a98788da065e2e7b4a09acf5",
+      "path": "models/adapters/grpo_lambda05_step200/checkpoint-000200",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "3e198adf5cbe7a3354f55bb2b510b7fd3bf893b32ac4bf424d1c67acd947a6d5",
+      "path": "models/adapters/grpo_lambda05_step250/checkpoint-000250",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "ceb2fc7f93e3942e91b84c68cbe7f3561963911b8eaff3876566d26acd4cf944",
+      "path": "models/adapters/grpo_lambda05_step300/checkpoint-000300",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "7fd3aeaea5792c987a599598a00faad0872251e638e59d5ee29061c0f60a87e5",
+      "path": "models/adapters/grpo_lambda05_step350/checkpoint-000350",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "019c90c21b872a9db28d952d3edb8cdc7e8cfd1f2f76d5f31261158e7cde12a5",
+      "path": "models/adapters/bricknet_grpo/checkpoint-000400",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 80792456,
+      "sha256": "a5804bbdd4ce5c1dc893ffe6c9c91849a8234b88c4034b2e7ef6cfb69525cd80",
+      "path": "models/adapters/grpo_lambda05_step50/checkpoint-000050",
+      "config": {
+        "r": 32,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "cc95810ec306731803970dacfdff4f26e832015eff75a1a4e8771591ab043697",
+      "path": "models/adapters/qwen_official/checkpoint-002188",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "down_proj",
+          "o_proj",
+          "k_proj",
+          "v_proj",
+          "up_proj",
+          "q_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "98f1b5e86913a92d8060e39e5f2e0a7ce5384e113150b19b56697c9ba86d04a8",
+      "path": "models/adapters/bricknet_curriculum_g375_m125/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "v_proj",
+          "q_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "d04cda5b84a383165ca0442be2b5c033eabad94e2f77f34b6f2bc518e88691f1",
+      "path": "models/adapters/bricknet_fullg_lr_double/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "q_proj",
+          "down_proj",
+          "o_proj",
+          "v_proj",
+          "up_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "11abaf2002d8cb64f4af5ab0c7267d7d377a7bab47c5b209b4774b68d029fda7",
+      "path": "models/adapters/bricknet_fullg_lr_half/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "up_proj",
+          "down_proj",
+          "k_proj",
+          "v_proj",
+          "gate_proj",
+          "o_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "73a4f326b5785ae034a5cce99e9fd6ed48c0e88b2871b06654c3ffcfc7a5bffc",
+      "path": "models/adapters/bricknet_mixed_75g_25m/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "down_proj",
+          "gate_proj",
+          "o_proj",
+          "q_proj",
+          "v_proj",
+          "up_proj",
+          "k_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "a9b12dd854e603a1b3e42dbabea6238465a6243c6cf4c2ed281731fd76b634fa",
+      "path": "models/adapters/bricknet_monly_control/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "q_proj",
+          "o_proj",
+          "down_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "57f1b7205ce8b20d826d46e95552ee361fc9fb25cd7a2aaf571d997606a198dd",
+      "path": "models/adapters/grid_bricknet_fullg_wd001_do010/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "q_proj",
+          "v_proj",
+          "gate_proj",
+          "down_proj",
+          "o_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "7706448a6aad25626d434f8e9103d24f81d1b158e41296346cb16eee9f29d148",
+      "path": "models/adapters/grid_bricknet_fullg_wd001_do015/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "k_proj",
+          "down_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "189f662b7393d17dc7978edfea56fa56105e2f2bf986e9d714165f4747dbd049",
+      "path": "models/adapters/grid_bricknet_fullg_wd005_do005/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "o_proj",
+          "down_proj",
+          "q_proj",
+          "v_proj",
+          "k_proj",
+          "up_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "e3ccd0b722241715370739731fe01b2a4a9288312661b7966b074ae9eb6ac5c7",
+      "path": "models/adapters/grid_bricknet_fullg_wd005_do010/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "o_proj",
+          "up_proj",
+          "v_proj",
+          "gate_proj",
+          "down_proj",
+          "k_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "d586d4c918fb6b0a5ab3b4d5f20aaed41e067cfdfba01c5aada4061c50a848d3",
+      "path": "models/adapters/grid_bricknet_fullg_wd005_do015/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj",
+          "v_proj",
+          "gate_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "b0d8166fe7ee577ca9f1a6c5cfa4f283e14ffd4bcc59f8f954021d78d6d2c084",
+      "path": "models/adapters/grid_bricknet_fullg_wd010_do005/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "up_proj",
+          "down_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "q_proj",
+          "k_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "122b49cb88fd128e4ef49a3cb59f79efa379605495dc0e2d65fc53dbc63f5cfc",
+      "path": "models/adapters/grid_bricknet_fullg_wd010_do010/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "k_proj",
+          "gate_proj",
+          "o_proj",
+          "q_proj",
+          "v_proj",
+          "down_proj",
+          "up_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 40422168,
+      "sha256": "efb3865f3e31d1b9a1a6fbcf2c52a3e1cfbc4a795ae0d11b8e6ce20392fa66a6",
+      "path": "models/adapters/grid_bricknet_fullg_wd010_do015/checkpoint-000500",
+      "config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "gate_proj",
+          "q_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "985b7c0b9245c595ce16b8057c20af2a62828a99e0e91d79db4565fd3df75c94",
+      "path": "models/adapters/qwen_curriculum_g375_m125/checkpoint-000500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "gate_proj",
+          "o_proj",
+          "down_proj",
+          "up_proj",
+          "k_proj",
+          "v_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "657f998abaced8ff9580153027cea08af2de08bbae55022bd8a32c823e58b233",
+      "path": "models/adapters/qwen_fullg_lr_double/checkpoint-000500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "k_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj",
+          "gate_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "33c1e9970832d581ac52a48df783784b020b1bb28c86831b7fc340bc97001c98",
+      "path": "models/adapters/qwen_fullg_lr_half/checkpoint-000500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "down_proj",
+          "v_proj",
+          "k_proj",
+          "gate_proj",
+          "q_proj",
+          "o_proj",
+          "up_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "cbd3da5f40995f39322ae22f7568a4c7c44398fb0845512e933c3674203eecc4",
+      "path": "models/adapters/qwen_mixed_75g_25m/checkpoint-000500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "q_proj",
+          "up_proj",
+          "gate_proj",
+          "v_proj",
+          "o_proj",
+          "k_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "6854832ea587bb938cff38e8159346074d5954a317be54329588d053005f6a7a",
+      "path": "models/adapters/qwen_monly_control/checkpoint-000500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "down_proj",
+          "up_proj",
+          "o_proj",
+          "gate_proj",
+          "q_proj",
+          "k_proj",
+          "v_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "055f68801a7068b55a89a7da7ea521c292650b7e6554721c4cbd29fb4d8b4617",
+      "path": "models/adapters/grid_qwen_fullg_wd001_do010/checkpoint-001250",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "gate_proj",
+          "up_proj",
+          "v_proj",
+          "k_proj",
+          "q_proj",
+          "down_proj",
+          "o_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "f425ee224767dab3503a5b75d6ca8fc3754bf194f563af1db675f4b690edc775",
+      "path": "models/adapters/qwen_fullg_center/checkpoint-000500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "q_proj",
+          "up_proj",
+          "down_proj",
+          "o_proj",
+          "v_proj",
+          "k_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "2253066d1b681b9b7f5e05721b9489a183e5349c67387dd734e5b64362f2c88d",
+      "path": "models/adapters/grid_qwen_fullg_wd001_do015/checkpoint-001500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "q_proj",
+          "up_proj",
+          "down_proj",
+          "o_proj",
+          "v_proj",
+          "k_proj",
+          "gate_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "aebf5c1874a09694c72054a6a8d4a49d75f9978331004601aa12f86724f752d2",
+      "path": "models/adapters/grid_qwen_fullg_wd005_do005/checkpoint-001000",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "up_proj",
+          "gate_proj",
+          "q_proj",
+          "v_proj",
+          "o_proj",
+          "k_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "47bb0f1366a28399cf96b422922044247f397fbb01609850f351802ba03ae414",
+      "path": "models/adapters/grid_qwen_fullg_wd005_do010/checkpoint-000750",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "v_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "0a101596c154aba5a7f3b31fbf57a38d3dddf9b6416993c394955b6f95cb3eee",
+      "path": "models/adapters/qwen_regularized_1500/checkpoint-001500",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "up_proj",
+          "v_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "b4ccfbb5dab05d2cfe206bc69e9f8948b8744f1dcbfbc6668054726631d69ba5",
+      "path": "models/adapters/grid_qwen_fullg_wd005_do015/checkpoint-000750",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "o_proj",
+          "gate_proj",
+          "v_proj",
+          "q_proj",
+          "up_proj",
+          "k_proj",
+          "down_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "4020aaf520d8fa3f26bb2897fe47dcba6a96f524945cdcbebb1a98ce34ef1f55",
+      "path": "models/adapters/grid_qwen_fullg_wd010_do005/checkpoint-001000",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "q_proj",
+          "v_proj",
+          "o_proj",
+          "k_proj",
+          "gate_proj",
+          "down_proj",
+          "up_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "d94d6ec35ffbd24170efaa4fc0af43108af43c19f82f4f641e6345dce5732016",
+      "path": "models/adapters/grid_qwen_fullg_wd010_do010/checkpoint-001250",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "down_proj",
+          "gate_proj",
+          "up_proj",
+          "v_proj",
+          "o_proj",
+          "q_proj",
+          "k_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "bytes": 161533160,
+      "sha256": "086c2d47021123d7d18364fd8d9af1f0e36814270577132347882335c6bab764",
+      "path": "models/adapters/qwen_regularized_1000/checkpoint-001000",
+      "config": {
+        "r": 64,
+        "lora_alpha": 128,
+        "target_modules": [
+          "down_proj",
+          "gate_proj",
+          "up_proj",
+          "v_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj"
+        ],
+        "peft_type": "LORA"
+      }
+    }
+  ]
+}

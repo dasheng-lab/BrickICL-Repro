@@ -1,3 +1,4 @@
+import os
 import argparse,json
 from collections import Counter,defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -6,19 +7,19 @@ from brickicl.sampling.build import read_graphs
 from brickicl.posttrain.build_dataset import fingerprint
 import factory
 
-ROOT=Path('runs/structural_20261114')
-DATA=Path('data/bricknet/dataset')
+ROOT=Path(os.environ.get('BRICKICL_RMA_ROOT', 'data/rma'))
+DATA=Path(os.environ['BRICKNET_DATA'])/'dataset'
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--pool',choices=['sft','pt'],required=True)
     ap.add_argument('--workers',type=int,default=8)
     args=ap.parse_args()
-    output=ROOT/args.pool;output.mkdir(exist_ok=True)
+    output=ROOT/args.pool;output.mkdir(parents=True,exist_ok=True)
     if (output/'READY.json').exists():return
     if (output/'v3_train.jsonl').exists():raise RuntimeError('Partial pool exists; inspect before retrying')
     forbidden={fingerprint(g) for g in read_graphs(DATA/'val.npz.xz')}
     graphs=(enumerate(read_graphs(DATA/'sft.npz.xz')) if args.pool=='sft' else
-            factory.common.compact_pt(DATA/'pt.npz.xz',Path('runs/posttrain_icl_v2/pt.cache.npz')))
+            factory.common.compact_pt(DATA/'pt.npz.xz',ROOT/'pt.cache.npz'))
     jobs=[]
     for source,g in graphs:
         if len(g.components)!=1 or not 16<=len(g.part_ids)<=384:continue

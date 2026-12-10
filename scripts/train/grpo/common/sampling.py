@@ -1,11 +1,4 @@
-"""Prompts and completion sampling shared by the pilot (step 3), the full run (step 4) and GRPO later.
-
-Sampling is step 11's eval_free.sample_free, imported unchanged: the model's own stop, temperature 1.0, top-k 20,
-top-p 0.95, EOS allowed from the first token, at most 64 (|M| + extra_parts) + 32 new tokens.
-Prompts are masked rows of a step 3 pool ("G \\ M first, M last"), cut where M starts by step5_eval/make_test.cut,
-so a prompt row has the same fields as a step 5 test row.
-"""
-
+"""Paired completion prompts and EOS-stopped sampling shared by GRPO utilities."""
 import importlib.util
 import json
 import os
@@ -31,8 +24,8 @@ def _module(name, path):
     return mod
 
 
-_free = _module("step11_eval_free", EVAL_FREE)
-_make_test = _module("step5_make_test", MAKE_TEST)
+_free = _module("assembly_order_eval", EVAL_FREE)
+_make_test = _module("completion_prompts", MAKE_TEST)
 sample_free = _free.sample_free  # (model, tok, rows, n, budget, seed, device, extra_parts) -> [[(text, eos)] per row]
 cut = _make_test.cut  # masked pool row -> (prefix, target)
 
