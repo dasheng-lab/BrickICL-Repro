@@ -42,6 +42,14 @@ The recipe list and model mapping are in `configs/paper.json`. The command runs 
 
 ## Figures and tables
 
+For a first run, plot the scores created by the demo without any paper result files:
+
+```bash
+python -m brickicl plot --scores runs/demo/scores.json --output runs/demo/figures
+```
+
+For the full paper figures and tables, first run the complete paper evaluation above:
+
 ```bash
 python scripts/plot_paper.py --results-root runs/evaluation --output runs/paper_plots
 ```

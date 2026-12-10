@@ -29,7 +29,7 @@ if [ ! -d "$BRICKNET_SRC/bricknet" ]; then
     return 2 2>/dev/null || exit 2
 fi
 export PYTHONPATH=$RFT:$SRC/src:$BRICKNET_SRC${PYTHONPATH:+:$PYTHONPATH}
-export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 [ -w /tmp ] || export TMPDIR=${TMPDIR:-$HOME/.cache/tmp}
 mkdir -p "$RUNS" "$LOGS" ${TMPDIR:+"$TMPDIR"}

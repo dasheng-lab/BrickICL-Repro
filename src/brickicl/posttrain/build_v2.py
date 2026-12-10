@@ -30,7 +30,7 @@ CATALOG = None
 
 def init_worker():
     global TOKENIZER, CATALOG
-    TOKENIZER = AutoTokenizer.from_pretrained('Qwen/Qwen3-0.6B', local_files_only=True)
+    TOKENIZER = AutoTokenizer.from_pretrained(os.environ.get('BRICKICL_TOKENIZER','Qwen/Qwen3-0.6B'))
     CATALOG = load_catalog()
 
 

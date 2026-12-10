@@ -12,13 +12,28 @@ BrickICL studies how a model uses repeated structures in an assembly to complete
 
 ## Install
 
-Use Python 3.11 or 3.12. Install from the repository root:
+Use Python 3.11 or 3.12. Clone the repository and create a fresh environment:
 
 ```bash
-pip install -e ".[model,plots]"
+git clone https://github.com/dasheng-lab/BrickICL-Repro.git
+cd BrickICL-Repro
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[model,plots]"
 ```
 
-The package uses [BrickNet](https://github.com/kulits/BrickNet) for the assembly representation and geometry. Model inference and training require PyTorch; CUDA is recommended. For just the assembly example and scoring, `pip install -e .` is sufficient.
+Linux is recommended. Native Windows pip installation requires [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the **Desktop development with C++** workload to build PyBullet. Use `py -3.11 -m venv .venv` and `.venv\Scripts\Activate.ps1` for the environment steps. WSL2 can use the Linux commands above.
+
+The package uses [BrickNet](https://github.com/kulits/BrickNet) for the assembly representation and geometry. Model inference and training require PyTorch; CUDA is recommended. For just the assembly example and scoring, `python -m pip install -e .` is sufficient.
+
+The model extra selects the tested PyTorch 2.6, Transformers 4.51 and PEFT 0.15 series. The default Linux PyTorch wheel uses CUDA 12.4; choose the matching PyTorch 2.6 build for your driver or CPU before installing the project. Package/model downloads require access to PyPI and Hugging Face; configure your package index, HTTPS proxy, or a compatible Hub mirror through `HF_ENDPOINT` when your network requires one.
+
+For a CPU-only environment, install the CPU wheel before the project command:
+
+```bash
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[model,plots]"
+```
 
 ## Quick Start
 
@@ -37,6 +52,15 @@ python -m brickicl demo --generate
 ```
 
 The base model and released adapter are loaded from Hugging Face on first use. The example is constructed in code and requires no dataset application. Predictions, metrics and viewable models are written under `runs/demo/`.
+
+Score the demo predictions explicitly and draw the completion metrics:
+
+```bash
+python -m brickicl evaluate --predictions runs/demo/predictions.jsonl --output runs/demo/scores.json
+python -m brickicl plot --scores runs/demo/scores.json --output runs/demo/figures
+```
+
+The plots are saved as `completion_scores.png` and `completion_scores.pdf`. These commands use only files created by the demo.
 
 ## Generation
 

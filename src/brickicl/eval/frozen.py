@@ -1,25 +1,30 @@
 """Shared model-loading and token-scoring helpers for assembly evaluation."""
 
-import importlib.util
-from pathlib import Path
-
-import bricknet
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, LogitsProcessorList
 
 
 
+class StopAfterNewlines:
+    """Allow EOS only after the requested number of generated newline tokens."""
+    def __init__(self,newline_id,target,eos_id,prompt_len):
+        self.newline_id,self.target,self.eos_id,self.prompt_len = newline_id,target,eos_id,prompt_len
+
+    def __call__(self,input_ids,scores):
+        done = (input_ids[:,self.prompt_len:] == self.newline_id).sum(dim=1) >= self.target
+        scores[~done,self.eos_id] = -float('inf')
+        scores[done] = -float('inf')
+        scores[done,self.eos_id] = 0
+        return scores
+
+
 def upstream_stop_after_newlines():
-    """StopAfterNewlines from the installed upstream checkout's scripts/generate.py."""
-    path = Path(bricknet.__file__).resolve().parents[2] / "scripts" / "generate.py"
-    spec = importlib.util.spec_from_file_location("bricknet_generate", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.StopAfterNewlines
+    """Return the packaged processor; no external source checkout is needed."""
+    return StopAfterNewlines
 
 
 def load(model_name, loras, dtype, device):
-    model = AutoModelForCausalLM.from_pretrained(model_name, device_map={"": device}, dtype=dtype)
+    model = AutoModelForCausalLM.from_pretrained(model_name, device_map={"": device}, torch_dtype=dtype)
     if loras:
         from peft import PeftModel
 

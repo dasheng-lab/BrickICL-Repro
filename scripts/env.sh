@@ -19,7 +19,7 @@ fi
 export BRICKNET_DATA=${BRICKNET_DATA:-$REPO/data/bricknet}
 export RUNS=${RUNS:-$REPO/runs}
 export LOGS=${LOGS:-$REPO/logs}
-export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
 export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 [ -w /tmp ] || export TMPDIR=${TMPDIR:-$HOME/.cache/tmp}
 mkdir -p "$RUNS" "$LOGS" ${TMPDIR:+"$TMPDIR"}

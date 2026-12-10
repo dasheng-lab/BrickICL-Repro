@@ -12,13 +12,11 @@ from transformers import AutoModelForCausalLM,AutoTokenizer
 def load_bricknet_with_fresh_adapter(size,checkpointing=False,initialization='PT'):
     if initialization not in ('PT','SFT'):
         raise ValueError('initialization must be PT or SFT')
-    model=AutoModelForCausalLM.from_pretrained(f'Qwen/Qwen3-{size}',dtype=torch.bfloat16,
-        device_map={'':'cuda'},attn_implementation='sdpa',local_files_only=True)
-    model=PeftModel.from_pretrained(model,f'kulits/BrickNet-{size}-PT',is_trainable=False,
-                                    local_files_only=True).merge_and_unload()
+    model=AutoModelForCausalLM.from_pretrained(f'Qwen/Qwen3-{size}',torch_dtype=torch.bfloat16,
+        device_map={'':'cuda'},attn_implementation='sdpa')
+    model=PeftModel.from_pretrained(model,f'kulits/BrickNet-{size}-PT',is_trainable=False).merge_and_unload()
     if initialization == 'SFT':
-        model=PeftModel.from_pretrained(model,f'kulits/BrickNet-{size}-SFT',is_trainable=False,
-                                        local_files_only=True).merge_and_unload()
+        model=PeftModel.from_pretrained(model,f'kulits/BrickNet-{size}-SFT',is_trainable=False).merge_and_unload()
     torch.manual_seed(42)  # identical fresh-adapter initialization for PT/SFT controls
     model=get_peft_model(model,LoraConfig(r=16,lora_alpha=32,lora_dropout=.05,task_type='CAUSAL_LM',
         target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj']))
@@ -26,7 +24,7 @@ def load_bricknet_with_fresh_adapter(size,checkpointing=False,initialization='PT
     if checkpointing:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
         model.enable_input_require_grads()
-    return model,AutoTokenizer.from_pretrained(f'Qwen/Qwen3-{size}',local_files_only=True)
+    return model,AutoTokenizer.from_pretrained(f'Qwen/Qwen3-{size}')
 
 
 def completion_loss(model,batch):

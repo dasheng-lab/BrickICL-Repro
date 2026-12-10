@@ -21,7 +21,7 @@ SUPERVISION = {"full_g": "Full-G", "mixed_3g_1m": "Interleaved 75:25",
                "g_then_m": "Staged 75:25", "m_only": r"$M$-only"}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
-                     "axes.spines.right": False, "pdf.fonttype": 42, "axes.titleweight": "semibold"})
+                     "axes.spines.right": False, "pdf.fonttype": 42, "axes.titleweight": "bold"})
 
 
 def metric(row, key):
@@ -72,7 +72,7 @@ def regularization_plot(grid, path):
                 fill = cmap(norm(value)) if np.isfinite(value) else (1, 1, 1, 1)
                 bright = np.dot(fill[:3], [.2126, .7152, .0722])
                 axis.text(c, r, f"{value:.2f}" if np.isfinite(value) else "—", ha="center", va="center",
-                          color="white" if bright < .49 else "#191c25", fontweight="semibold")
+                          color="white" if bright < .49 else "#191c25", fontweight="bold")
         fig.colorbar(image, ax=axes[:, j], fraction=.049, pad=.025, shrink=.88)
     fig.savefig(path, bbox_inches="tight", pad_inches=.05)
     fig.savefig(path.with_suffix('.png'), dpi=180, bbox_inches='tight', pad_inches=.05)

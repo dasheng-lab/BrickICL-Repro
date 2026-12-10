@@ -23,10 +23,10 @@ dependencies = [
 
 [project.optional-dependencies]
 model = [
-    "torch>=2.6",
-    "transformers>=4.51",
-    "peft>=0.15",
-    "accelerate>=1",
+    "torch>=2.6,<2.7",
+    "transformers>=4.51,<4.52",
+    "peft>=0.15,<0.16",
+    "accelerate>=1,<2",
 ]
 plots = ["matplotlib>=3.8"]
 train = ["brickicl[model]"]

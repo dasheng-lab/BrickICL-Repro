@@ -9,6 +9,7 @@ COMMANDS = {
     'evaluate': ('brickicl.evaluation', 'Score completion Pose F1, Success@4 and paired log-odds'),
     'independent': ('brickicl.eval.independent', 'Score independent assembly validity'),
     'export': ('brickicl.export', 'Export generated assemblies as LDraw models'),
+    'plot': ('brickicl.plotting', 'Plot demo or evaluation completion scores'),
     'weights': ('brickicl.weights', 'List model recipes or verify local weights'),
 }
 
