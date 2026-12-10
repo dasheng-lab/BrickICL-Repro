@@ -1,0 +1,392 @@
+{
+  "labels": {
+    "frozen_official": "BrickNet PT",
+    "post_pt": "BrickNet RMA M-only",
+    "fullg_pt": "BrickNet RMA Full-G",
+    "plain": "BrickNet Plain Full-G",
+    "masked": "BrickNet SLA Full-G",
+    "direct_m": "Qwen RMA M-only",
+    "direct_g": "Qwen RMA Full-G (750)",
+    "qwen_order_plain": "Qwen Plain Full-G",
+    "qwen_order_masked": "Qwen SLA Full-G",
+    "qwen_official": "Qwen Official paths Full-G",
+    "qwen_regularized_1500": "Qwen WD .05 DO .10 (1500)",
+    "qwen_regularized_1000": "Qwen WD .10 DO .15 (1000)",
+    "grid_qwen_fullg_wd001_do005": "Qwen RMA Full-G (1500)",
+    "grid_qwen_fullg_wd001_do010": "Qwen Full-G WD 0.01 / DO 0.10 (1250)",
+    "grid_qwen_fullg_wd001_do015": "Qwen Full-G WD 0.01 / DO 0.15 (1500)",
+    "grid_qwen_fullg_wd005_do005": "Qwen Full-G WD 0.05 / DO 0.05 (1000)",
+    "grid_qwen_fullg_wd005_do010": "Qwen Full-G WD 0.05 / DO 0.10 (750)",
+    "grid_qwen_fullg_wd005_do015": "Qwen Full-G WD 0.05 / DO 0.15 (750)",
+    "grid_qwen_fullg_wd010_do005": "Qwen Full-G WD 0.10 / DO 0.05 (1000)",
+    "grid_qwen_fullg_wd010_do010": "Qwen Full-G WD 0.10 / DO 0.10 (1250)",
+    "qwen_fullg_lr_half": "Qwen Full-G LR 0.0001",
+    "qwen_fullg_center": "Qwen Full-G LR 0.0002",
+    "qwen_fullg_lr_double": "Qwen Full-G LR 0.0004",
+    "qwen_monly_control": "Qwen M-only LR 0.0002",
+    "qwen_mixed_75g_25m": "Qwen 75:25 mixed LR 0.0002",
+    "qwen_curriculum_g375_m125": "Qwen 375G then 125M LR 0.0002",
+    "grpo_pt": "BrickNet SLA + GRPO",
+    "grid_bricknet_fullg_wd001_do010": "BrickNet Full-G LR 0.0001",
+    "grid_bricknet_fullg_wd001_do015": "BrickNet Full-G WD 0.01 / DO 0.15 (500)",
+    "grid_bricknet_fullg_wd005_do005": "BrickNet Full-G WD 0.05 / DO 0.05 (500)",
+    "grid_bricknet_fullg_wd005_do010": "BrickNet Full-G WD 0.05 / DO 0.10 (500)",
+    "grid_bricknet_fullg_wd005_do015": "BrickNet Full-G WD 0.05 / DO 0.15 (500)",
+    "grid_bricknet_fullg_wd010_do005": "BrickNet Full-G WD 0.10 / DO 0.05 (500)",
+    "grid_bricknet_fullg_wd010_do010": "BrickNet Full-G WD 0.10 / DO 0.10 (500)",
+    "grid_bricknet_fullg_wd010_do015": "BrickNet Full-G WD 0.10 / DO 0.15 (500)",
+    "bricknet_fullg_lr_half": "BrickNet Full-G LR 5e-05",
+    "bricknet_fullg_lr_double": "BrickNet Full-G LR 0.0002",
+    "bricknet_mixed_75g_25m": "BrickNet 75:25 mixed LR 0.0001",
+    "bricknet_curriculum_g375_m125": "BrickNet 375G then 125M LR 0.0001",
+    "bricknet_monly_control": "BrickNet M-only LR 0.0001"
+  },
+  "table4_order": [
+    "frozen_official",
+    "post_pt",
+    "fullg_pt",
+    "plain",
+    "masked",
+    "direct_m",
+    "direct_g",
+    "qwen_order_plain",
+    "qwen_order_masked",
+    "qwen_official",
+    "qwen_regularized_1500",
+    "qwen_regularized_1000",
+    "grid_qwen_fullg_wd001_do005",
+    "grid_qwen_fullg_wd001_do010",
+    "grid_qwen_fullg_wd001_do015",
+    "grid_qwen_fullg_wd005_do005",
+    "grid_qwen_fullg_wd005_do010",
+    "grid_qwen_fullg_wd005_do015",
+    "grid_qwen_fullg_wd010_do005",
+    "grid_qwen_fullg_wd010_do010",
+    "qwen_fullg_lr_half",
+    "qwen_fullg_center",
+    "qwen_fullg_lr_double",
+    "qwen_monly_control",
+    "qwen_mixed_75g_25m",
+    "qwen_curriculum_g375_m125"
+  ],
+  "regularization": [
+    {
+      "arm": "grid_qwen_fullg_wd001_do005",
+      "weight_arm": "grid_qwen_fullg_wd001_do005",
+      "backbone": "Qwen",
+      "weight_decay": 0.01,
+      "dropout": 0.05,
+      "step": 1500
+    },
+    {
+      "arm": "grid_qwen_fullg_wd001_do010",
+      "weight_arm": "grid_qwen_fullg_wd001_do010",
+      "backbone": "Qwen",
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "step": 1250
+    },
+    {
+      "arm": "grid_qwen_fullg_wd001_do015",
+      "weight_arm": "grid_qwen_fullg_wd001_do015",
+      "backbone": "Qwen",
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "step": 1500
+    },
+    {
+      "arm": "grid_qwen_fullg_wd005_do005",
+      "weight_arm": "grid_qwen_fullg_wd005_do005",
+      "backbone": "Qwen",
+      "weight_decay": 0.05,
+      "dropout": 0.05,
+      "step": 1000
+    },
+    {
+      "arm": "grid_qwen_fullg_wd005_do010",
+      "weight_arm": "grid_qwen_fullg_wd005_do010",
+      "backbone": "Qwen",
+      "weight_decay": 0.05,
+      "dropout": 0.1,
+      "step": 750
+    },
+    {
+      "arm": "grid_qwen_fullg_wd005_do015",
+      "weight_arm": "grid_qwen_fullg_wd005_do015",
+      "backbone": "Qwen",
+      "weight_decay": 0.05,
+      "dropout": 0.15,
+      "step": 750
+    },
+    {
+      "arm": "grid_qwen_fullg_wd010_do005",
+      "weight_arm": "grid_qwen_fullg_wd010_do005",
+      "backbone": "Qwen",
+      "weight_decay": 0.1,
+      "dropout": 0.05,
+      "step": 1000
+    },
+    {
+      "arm": "grid_qwen_fullg_wd010_do010",
+      "weight_arm": "grid_qwen_fullg_wd010_do010",
+      "backbone": "Qwen",
+      "weight_decay": 0.1,
+      "dropout": 0.1,
+      "step": 1250
+    },
+    {
+      "arm": "qwen_regularized_1000",
+      "weight_arm": "qwen_regularized_1000",
+      "backbone": "Qwen",
+      "weight_decay": 0.1,
+      "dropout": 0.15,
+      "step": 1000
+    },
+    {
+      "arm": "fullg_pt",
+      "weight_arm": "fullg_pt",
+      "backbone": "BrickNet",
+      "weight_decay": 0.01,
+      "dropout": 0.05,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd001_do010",
+      "weight_arm": "grid_bricknet_fullg_wd001_do010",
+      "backbone": "BrickNet",
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd001_do015",
+      "weight_arm": "grid_bricknet_fullg_wd001_do015",
+      "backbone": "BrickNet",
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd005_do005",
+      "weight_arm": "grid_bricknet_fullg_wd005_do005",
+      "backbone": "BrickNet",
+      "weight_decay": 0.05,
+      "dropout": 0.05,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd005_do010",
+      "weight_arm": "grid_bricknet_fullg_wd005_do010",
+      "backbone": "BrickNet",
+      "weight_decay": 0.05,
+      "dropout": 0.1,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd005_do015",
+      "weight_arm": "grid_bricknet_fullg_wd005_do015",
+      "backbone": "BrickNet",
+      "weight_decay": 0.05,
+      "dropout": 0.15,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd010_do005",
+      "weight_arm": "grid_bricknet_fullg_wd010_do005",
+      "backbone": "BrickNet",
+      "weight_decay": 0.1,
+      "dropout": 0.05,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd010_do010",
+      "weight_arm": "grid_bricknet_fullg_wd010_do010",
+      "backbone": "BrickNet",
+      "weight_decay": 0.1,
+      "dropout": 0.1,
+      "step": 500
+    },
+    {
+      "arm": "grid_bricknet_fullg_wd010_do015",
+      "weight_arm": "grid_bricknet_fullg_wd010_do015",
+      "backbone": "BrickNet",
+      "weight_decay": 0.1,
+      "dropout": 0.15,
+      "step": 500
+    }
+  ],
+  "learning_and_supervision": [
+    {
+      "arm": "qwen_fullg_lr_half",
+      "weight_arm": "qwen_fullg_lr_half",
+      "backbone": "qwen",
+      "step": 500,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "full_g_share": 1.0,
+      "supervision": "full_g",
+      "dev_full_g_loss": 0.27826884121168405,
+      "dev_m_only_loss": 0.10960471763974056
+    },
+    {
+      "arm": "qwen_fullg_lr_double",
+      "weight_arm": "qwen_fullg_lr_double",
+      "backbone": "qwen",
+      "step": 500,
+      "learning_rate": 0.0004,
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "full_g_share": 1.0,
+      "supervision": "full_g",
+      "dev_full_g_loss": 0.2690370143391192,
+      "dev_m_only_loss": 0.10373098734999076
+    },
+    {
+      "arm": "qwen_mixed_75g_25m",
+      "weight_arm": "qwen_mixed_75g_25m",
+      "backbone": "qwen",
+      "step": 500,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "full_g_share": 0.75,
+      "supervision": "mixed_3g_1m",
+      "dev_full_g_loss": 0.27693000447470695,
+      "dev_m_only_loss": 0.05657351382251363
+    },
+    {
+      "arm": "qwen_curriculum_g375_m125",
+      "weight_arm": "qwen_curriculum_g375_m125",
+      "backbone": "qwen",
+      "step": 500,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "full_g_share": 0.75,
+      "supervision": "g_then_m",
+      "dev_full_g_loss": 0.5187138824258,
+      "dev_m_only_loss": 0.06152815860696137
+    },
+    {
+      "arm": "bricknet_fullg_lr_half",
+      "weight_arm": "bricknet_fullg_lr_half",
+      "backbone": "bricknet",
+      "step": 500,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "full_g_share": 1.0,
+      "supervision": "full_g",
+      "dev_full_g_loss": 0.19080622494220734,
+      "dev_m_only_loss": 0.13325269793858752
+    },
+    {
+      "arm": "bricknet_fullg_lr_double",
+      "weight_arm": "bricknet_fullg_lr_double",
+      "backbone": "bricknet",
+      "step": 500,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "full_g_share": 1.0,
+      "supervision": "full_g",
+      "dev_full_g_loss": 0.19440257200039923,
+      "dev_m_only_loss": 0.13503931317245588
+    },
+    {
+      "arm": "bricknet_mixed_75g_25m",
+      "weight_arm": "bricknet_mixed_75g_25m",
+      "backbone": "bricknet",
+      "step": 500,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "full_g_share": 0.75,
+      "supervision": "mixed_3g_1m",
+      "dev_full_g_loss": 0.1920188288204372,
+      "dev_m_only_loss": 0.045654925575945526
+    },
+    {
+      "arm": "bricknet_curriculum_g375_m125",
+      "weight_arm": "bricknet_curriculum_g375_m125",
+      "backbone": "bricknet",
+      "step": 500,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "full_g_share": 0.75,
+      "supervision": "g_then_m",
+      "dev_full_g_loss": 0.2585205021314323,
+      "dev_m_only_loss": 0.04286931075330358
+    },
+    {
+      "arm": "qwen_monly_control",
+      "weight_arm": "qwen_monly_control",
+      "backbone": "qwen",
+      "step": 500,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "full_g_share": 0.0,
+      "supervision": "m_only",
+      "dev_full_g_loss": 1.0304716536775231,
+      "dev_m_only_loss": 0.06100987769968924
+    },
+    {
+      "arm": "bricknet_monly_control",
+      "weight_arm": "bricknet_monly_control",
+      "backbone": "bricknet",
+      "step": 500,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "full_g_share": 0.0,
+      "supervision": "m_only",
+      "dev_full_g_loss": 0.30681436811573803,
+      "dev_m_only_loss": 0.03949624948836572
+    },
+    {
+      "arm": "qwen_fullg_center",
+      "weight_arm": "qwen_fullg_center",
+      "backbone": "qwen",
+      "step": 500,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "dropout": 0.15,
+      "full_g_share": 1.0,
+      "supervision": "full_g",
+      "dev_full_g_loss": 0.2766804741695523,
+      "dev_m_only_loss": 0.11246754869353026
+    },
+    {
+      "arm": "bricknet_fullg_center",
+      "weight_arm": "grid_bricknet_fullg_wd001_do010",
+      "backbone": "bricknet",
+      "step": 500,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "full_g_share": 1.0,
+      "supervision": "full_g",
+      "dev_full_g_loss": 0.1919479079078883,
+      "dev_m_only_loss": 0.1386813740245998
+    }
+  ],
+  "additional_qwen_checkpoints": [
+    {
+      "arm": "direct_g",
+      "weight_arm": "direct_g",
+      "step": 750,
+      "weight_decay": 0.01,
+      "dropout": 0.05
+    },
+    {
+      "arm": "qwen_regularized_1500",
+      "weight_arm": "qwen_regularized_1500",
+      "step": 1500,
+      "weight_decay": 0.05,
+      "dropout": 0.1
+    }
+  ]
+}

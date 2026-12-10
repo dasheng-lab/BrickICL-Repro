@@ -1,12 +1,45 @@
-"""Train a LoRA adapter with GRPO on LEGO completion prompts.
+"""Step 9: GRPO on completion prompts, from the merged start model. Rollouts with vLLM, updates of a new LoRA in the
+same process, scoring on CPU workers. (GPU, vllm environment)
 
-Rollouts use vLLM. The reward is pose F2; advantages are centered within
-each prompt group. A reference-policy KL term limits update size.
-The launcher is runner/run_grpo.sh.
+One step:
+  1. draw --gen-prompts training prompts (|M| <= --max-k, the fixed seeded order of common.sampling.prompts) and
+     sample --n completions each with vLLM and the current adapter, under the protocol of step 3 / step 11:
+     temperature 1, top-k 20, top-p 0.95, stop only at the tokenizer's EOS (allowed from the first token),
+     at most 64 (|M| + --extra-parts) + 32 new tokens;
+  2. score them with common.rewards.completion (pose F-beta plus weighted geometric validity);
+  3. keep only groups whose rewards differ (the rest give no gradient); while fewer than --min-groups are kept,
+     sample another round (at most --max-draws); all kept groups go into the batch (about 27 of 64 in the pilot);
+  4. advantage = reward - group mean (no division by the group std); one gradient step on
+        sum over kept tokens of [ -A * logp + kl * k3(ref, logp) ] / number of kept tokens
+     (one update per batch, so the PPO ratio is 1 and needs no clipping; ref = the start model, i.e. the adapter
+     turned off; k3 = exp(ref - logp) - (ref - logp) - 1);
+  5. save the adapter and load it into vLLM for the next step.
+
+Every --save-every steps (and at the end): <out>/checkpoint-<step>/ (adapter, optimizer, state) and the dev test
+sampled with --dev-n samples per prompt into <out>/dev/step-<step>.jsonl, in the format of step 11's eval_free.py,
+so step7_eval/select_checkpoint.py reads it directly. <out>/log.jsonl has one line per step; <out>/summary.json is
+written at the end (step 7 needs it). --resume continues from the last checkpoint.
+
+The adapter is trained on top of the merged start model (merge_start.py), so for step 7 the arm is
+"start adapters + checkpoint-<step>", like the RFT arms.
+
+v2 options (all off by default, so the defaults are r1; run_grpo.sh PRESET=v2 turns them on; why: README):
+  --beta B           reward F-beta (pose) instead of F1: B > 1 makes stopping short cost more than writing too much
+  --fail-reward X    reward of a completion that does not parse or is empty (r1: 0, the same as a wrong one)
+  --loss-norm        batch: divide the summed token loss by this batch's token count (r1);
+                     const: by --norm-tokens, a fixed number, so the step size does not grow as outputs get shorter;
+                     seq:   average over each sample's own tokens, then over samples (original GRPO)
+  --stretch F        stretched-reference prompts (build_stretch_prompts.py), --stretch-frac of every draw, both
+                     conditions of a pair in the same draw
+  --stretch-dev F    the same kind of prompts from other sft models, sampled with the dev test at every checkpoint:
+                     long-feature hit rate per condition and sunshq's sampled Δlog-odds, into dev.jsonl
+
+Usage (from ~/RL, after `ENV_NAME=vllm source env.sh`): see run_grpo.sh.
 """
 
 import argparse
 import json
+import math
 import os
 import shutil
 import sys
@@ -20,21 +53,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from common import rewards  # noqa: E402
 from common.files import read_jsonl, write_jsonl, write_run_config  # noqa: E402
 
-KEEP = ("source", "pair", "nodes", "k", "n_prefix", "jump", "lag", "kind", "copies")
+KEEP = ("source", "pair", "nodes", "k", "n_prefix", "jump", "lag", "kind", "copies",
+        "condition", "r", "k_short", "k_long", "extra_part", "n_extra", "n_extra_long")
 
 
 def cap_tokens(k, extra):
-    return 64 * (k + extra) + 32  # sampling budget based on target length
+    return 64 * (k + extra) + 32  # as step 11's sample_free
 
 
 def score_group(job):
-    """CPU worker: score every completion sampled for one prompt."""
+    """CPU worker: rewards.completion for every sample of one prompt (and, for a stretched-reference prompt, how
+    many of the extra part it writes and whether that reaches the long copy's count: sunshq's long-feature hit)."""
     r, comps, beta, fail = job
     ref = rewards.realize(r["prefix"] + r["target"])
     out = []
     for t, e in comps:
         s = {"text": t, "eos": e} | rewards.completion(r["prefix"], r["target"], t, r["n_prefix"], r["k"], ref,
                                                        beta=beta, fail=fail)
+        if "extra_part" in r:
+            s["n_extra"] = rewards.part_count(r["prefix"], t, r["n_prefix"], r["extra_part"])
+            s["long_hit"] = s["n_extra"] >= r["n_extra_long"]
         out.append(s)
     return out
 
@@ -44,13 +82,32 @@ def jobs(rows, comps, args):
 
 
 def give_first_part(r):
-    """Move the target's first part into the prefix; drop targets with no remaining parts."""
+    """sunshq's "first part given" (p1): M's first part (its two lines) moves from the target to the end of the
+    prefix, so the model writes the other k - 1 parts. Rows with k = 1 have nothing left and are dropped (None)."""
     lines = r["target"].splitlines(keepends=True)
     assert len(lines) == 2 * r["k"], (r.get("pair"), len(lines), r["k"])
     if r["k"] < 2:
         return None
     return r | {"prefix": r["prefix"] + "".join(lines[:2]), "target": "".join(lines[2:]),
                 "n_prefix": r["n_prefix"] + 1, "k": r["k"] - 1, "first_part_given": True}
+
+
+def give_first_part_pairs(rows):
+    """give_first_part for stretched-reference rows: the extra-part counts are recounted on the shorter targets
+    (n_extra_long = the stretched row's count, as sunshq's p1 threshold), and a pair is kept only whole."""
+    by = {}
+    for r in rows:
+        by.setdefault((r["source"], r["sample_index"]), {})[r["condition"]] = give_first_part(r)
+    out = []
+    for p in by.values():
+        if len(p) != 2 or None in p.values():
+            continue
+        for r in p.values():
+            r["n_extra"] = rewards.part_count(r["prefix"], r["target"], r["n_prefix"], r["extra_part"])
+        for r in p.values():
+            r["n_extra_long"] = p["stretched"]["n_extra"]
+        out += [p["stretched"], p["original"]]
+    return out
 
 
 def first_part_all(rows):
@@ -197,17 +254,48 @@ def train_step(policy, opt, batch, args, pad_id, device):
 
 
 def group_stats(groups):
-    """Sample-level means for completion groups."""
+    """groups: [(row, scored samples)] -> sample-level means, as step 3's report."""
     s = [(r, x) for r, g in groups for x in g]
     if not s:
         return {}
     return {
         "reward": float(np.mean([x["reward"] for _, x in s])),
+        "reward_f1": float(np.mean([x.get("reward_f1", x["reward"]) for _, x in s])),  # the r1 reward
         "f1": float(np.mean([x["f1"] for _, x in s])),
         "parses": float(np.mean([x["parses"] for _, x in s])),
         "exact": float(np.mean([x["exact"] for _, x in s])),
         "eos": float(np.mean([x["eos"] for _, x in s])),
+        "np_over_nt": float(np.mean([x["n_generated"] / r["k"] for r, x in s])),
+        "empty": float(np.mean([x["n_generated"] == 0 for _, x in s])),
+        "short": float(np.mean([x["parses"] and x["n_generated"] < r["k"] for r, x in s])),  # stopped before n_t
+        "varies": float(np.mean([len({x["reward"] for x in g}) > 1 for _, g in groups])),
     }
+
+
+def logodds(k, n):
+    return math.log((k + 0.5) / (n - k + 0.5))
+
+
+def stretch_stats(groups):
+    """Stretched-reference prompts: per condition the long-feature hit rate and the extra parts written, and
+    sunshq's sampled Δlog-odds (mean over copies of logodds(hits | stretched) - logodds(hits | original))."""
+    by = {}
+    for r, g in groups:
+        if "condition" in r:
+            by.setdefault((r["source"], r["sample_index"]), {})[r["condition"]] = g
+    st = {}
+    for cond in ("stretched", "original"):
+        gs = [p[cond] for p in by.values() if cond in p]
+        if gs:
+            st[f"hit, {cond}"] = float(np.mean([x["long_hit"] for g in gs for x in g]))
+            st[f"extra parts, {cond}"] = float(np.mean([x["n_extra"] for g in gs for x in g]))
+    pairs = [p for p in by.values() if len(p) == 2]
+    if pairs:
+        d = [logodds(sum(x["long_hit"] for x in p["stretched"]), len(p["stretched"]))
+             - logodds(sum(x["long_hit"] for x in p["original"]), len(p["original"])) for p in pairs]
+        st["dlogodds"] = float(np.mean(d))
+        st["pairs"] = len(pairs)
+    return st
 
 
 def evaluate_dev(sampler, pool, dev, args, step, out, name="dev"):
@@ -219,7 +307,10 @@ def evaluate_dev(sampler, pool, dev, args, step, out, name="dev"):
     write_jsonl(out / name / f"step-{step}.jsonl",
                 [{k: r[k] for k in KEEP if k in r} | {"samples": s, "name": f"grpo-{step}", "protocol": proto}
                  for r, s in zip(dev, scored)])
-    return group_stats(list(zip(dev, scored))) | {"seconds": time.time() - t}
+    st = group_stats(list(zip(dev, scored)))
+    jump = [(r, s) for r, s in zip(dev, scored) if r.get("jump")]
+    return st | stretch_stats(list(zip(dev, scored))) | {"reward, jump": group_stats(jump).get("reward"),
+                                                          "seconds": time.time() - t}
 
 
 def save_checkpoint(policy, opt, out, step, state):
@@ -235,7 +326,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--start", required=True, help="merged start model (merge_start.py)")
     ap.add_argument("--pool", required=True, help="training pool (its masked.jsonl)")
-    ap.add_argument("--dev", required=True, help="development completion prompts")
+    ap.add_argument("--dev", required=True, help="dev test (step 2)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--steps", type=int, default=500)
     ap.add_argument("--gen-prompts", type=int, default=64, help="prompts sampled per round")
@@ -260,12 +351,15 @@ def main():
     ap.add_argument("--workers", type=int, default=16, help="CPU processes for scoring")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--beta", type=float, default=2.0, help="pose F2 reward")
+    ap.add_argument("--beta", type=float, default=1.0, help="reward F-beta; 1 = F1 (r1)")
     ap.add_argument("--fail-reward", type=float, default=0.0, help="reward when the text does not parse or is empty")
     ap.add_argument("--loss-norm", choices=["batch", "const", "seq"], default="batch")
     ap.add_argument("--norm-tokens", type=float, default=70_000, help="--loss-norm const: r1's median batch, steps 1-50")
+    ap.add_argument("--stretch", help="stretched-reference training prompts (build_stretch_prompts.py)")
+    ap.add_argument("--stretch-frac", type=float, default=0.25, help="share of every draw taken from --stretch")
+    ap.add_argument("--stretch-dev", help="stretched-reference dev prompts, sampled at every checkpoint")
     ap.add_argument("--first-part", action="store_true",
-                    help="give the first target part in the prompt for training and evaluation")
+                    help="give M's first part in the prompt (sunshq's p1) in training, dev and stretched prompts")
     args = ap.parse_args()
 
     import torch
@@ -294,17 +388,39 @@ def main():
     prompts = [r for r in prompts if fits(r)]
     assert all(map(fits, dev)), "a dev prompt is longer than --max-model-len"
     print(f"{len(prompts)} training prompts (|M| <= {args.max_k}), {len(dev)} dev prompts", flush=True)
+    stretch, stretch_dev, n_st = [], [], 0
+    if args.stretch:  # pairs (both conditions of one held-out copy) stay together, in a seeded order of pairs
+        pairs = {}
+        rows = read_jsonl(args.stretch)
+        for r in give_first_part_pairs(rows) if args.first_part else rows:
+            pairs.setdefault((r["source"], r["sample_index"]), []).append(r)
+        keys = list(pairs)
+        stretch = [r for i in np.random.default_rng(args.seed).permutation(len(keys)) for r in pairs[keys[i]]]
+        for r in stretch:
+            r["prompt_ids"] = tok.encode(r["prefix"], add_special_tokens=False)
+        assert all(map(fits, stretch)), "a stretched prompt is longer than --max-model-len"
+        n_st = 2 * round(args.stretch_frac * args.gen_prompts / 2)
+        print(f"{len(stretch)} stretched-reference prompts ({len(keys)} pairs), {n_st} per draw", flush=True)
+    if args.stretch_dev:
+        stretch_dev = read_jsonl(args.stretch_dev)
+        if args.first_part:
+            stretch_dev = give_first_part_pairs(stretch_dev)
+        for r in stretch_dev:
+            r["prompt_ids"] = tok.encode(r["prefix"], add_special_tokens=False)
+        assert all(map(fits, stretch_dev)), "a stretched dev prompt is longer than --max-model-len"
+        print(f"{len(stretch_dev)} stretched-reference dev prompts", flush=True)
+
     sampler = Sampler(args, tok)
     device = "cuda"
     model = AutoModelForCausalLM.from_pretrained(args.start, torch_dtype=torch.bfloat16).to(device)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.config.use_cache = False
-    step, cursor, state = 0, 0, {}
+    step, cursor, s_cursor, state = 0, 0, 0, {}
     ckpts = sorted(out.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
     if args.resume and ckpts:
         policy = PeftModel.from_pretrained(model, ckpts[-1], is_trainable=True)
         state = json.loads((ckpts[-1] / "state.json").read_text())
-        step, cursor = state["step"], state["cursor"]
+        step, cursor, s_cursor = state["step"], state["cursor"], state.get("stretch_cursor", 0)
     else:
         cfg = LoraConfig(r=args.lora_r, lora_alpha=args.lora_alpha, lora_dropout=0.0, bias="none",
                          target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
@@ -323,8 +439,11 @@ def main():
     live = out / "live"
 
     def checkpoint_and_dev(s):
-        save_checkpoint(policy, opt, out, s, {"cursor": cursor})
+        save_checkpoint(policy, opt, out, s, {"cursor": cursor, "stretch_cursor": s_cursor})
         dv = evaluate_dev(sampler, pool, dev, args, s, out)
+        if stretch_dev:
+            dv |= {f"stretch {k}": v for k, v in evaluate_dev(sampler, pool, stretch_dev, args, s, out,
+                                                              "dev_stretch").items()}
         print(f"[dev] step {s}: " + json.dumps({k: round(v, 4) if isinstance(v, float) else v for k, v in dv.items()}),
               flush=True)
         with open(out / "dev.jsonl", "a") as f:
@@ -337,8 +456,10 @@ def main():
         t0 = time.time()
         kept, seen, draws, t_gen, t_score = [], [], 0, 0.0, 0.0
         while len(kept) < args.min_groups and draws < args.max_draws:
-            rows = [prompts[(cursor + i) % len(prompts)] for i in range(args.gen_prompts)]
-            cursor += args.gen_prompts
+            rows = [prompts[(cursor + i) % len(prompts)] for i in range(args.gen_prompts - n_st)]
+            rows += [stretch[(s_cursor + i) % len(stretch)] for i in range(n_st)]
+            cursor += args.gen_prompts - n_st
+            s_cursor += n_st
             draws += 1
             t = time.time()
             comps = sampler.sample(rows, args.n, args.seed + 1_000_003 * step + 10_007 * draws)
@@ -353,6 +474,9 @@ def main():
                     kept.append((r, c, rw))
         st ={"step": step + 1, "draws": draws, "prompts_seen": len(seen), "groups_kept": len(kept)}
         st |= {f"rollout_{k}": v for k, v in group_stats(seen).items()}
+        if n_st:
+            both = group_stats([x for x in seen if "condition" in x[0]]) | stretch_stats(seen)
+            st |= {f"rollout_stretch_{k}": v for k, v in both.items()}
         if kept:
             batch = []
             for r, c, rw in kept:
@@ -369,11 +493,13 @@ def main():
         for old in live.glob("step-*"):
             if int(old.name.split("-")[1]) < step - 1:
                 shutil.rmtree(old, ignore_errors=True)
-        st |= {"gen_s": t_gen, "score_s": t_score, "step_s": time.time() - t0, "cursor": cursor}
+        st |= {"gen_s": t_gen, "score_s": t_score, "step_s": time.time() - t0, "cursor": cursor,
+               "stretch_cursor": s_cursor}
         log.write(json.dumps(st) + "\n")
         log.flush()
         print(f"step {step}: reward {st.get('rollout_reward', 0):.3f} kept {len(kept)}/{len(seen)} "
-              f"parses {st.get('rollout_parses', 0):.2f} exact {st.get('rollout_exact', 0):.2f} "
+              f"n_p/n_t {st.get('rollout_np_over_nt', 0):.2f} parses {st.get('rollout_parses', 0):.2f} "
+              f"empty {st.get('rollout_empty', 0):.2f} short {st.get('rollout_short', 0):.2f} "
               f"kl {st.get('kl', 0):.4f} ent {st.get('entropy', 0):.3f} gen {t_gen:.0f}s train {st.get('train_s', 0):.0f}s",
               flush=True)
         if step % args.save_every == 0 or step == args.steps:
